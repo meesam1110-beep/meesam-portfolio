@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfe6d4">
+<meta name="color-scheme" content="light">
+<title>Dollar Trail</title>
+<meta name="description" content="A daily game about where your money goes. Rank who gets paid, size a slice, stack the levers. About 3 minutes.">
+<!-- launch: og:url and og:image must be absolute and match SITE_URL in the script below; upload og.png next to index.html -->
+<meta property="og:title" content="Dollar Trail">
+<meta property="og:description" content="One thing you buy, every day. Rank who gets paid, size a slice, pull the lever.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meesam.ca/dollar-trail/">
+<meta property="og:image" content="https://meesam.ca/dollar-trail/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dollar Trail: where your money goes, one price a day">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23cfe6d4'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1' fill='%23121212'/%3E%3Crect x='6' y='14' width='14' height='4' rx='1' fill='%23367a49'/%3E%3Crect x='6' y='21' width='9' height='4' rx='1' fill='%23d6a238'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Young+Serif&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Young+Serif&display=swap"></noscript>
+<style>
+/* metric-matched local fallbacks so the swap to the web fonts doesn't jump */
+@font-face{font-family:'SG fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:104%;ascent-override:94%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:'YS fallback';src:local('Times New Roman'),local('Times'),local('Liberation Serif');size-adjust:124%;ascent-override:84%;descent-override:30%;line-gap-override:0%}
+:root{
+  --bg:#ffffff;--ink:#121212;--ink2:#3a3a3a;--mut:#6b6b6b;--line:#d9d9d4;--tile:#ecebe5;--key:#e3e2dc;
+  --sel:#4f4e47;--ok:#367a49;--near:#d6a238;--splash:#cfe6d4;
+  --serif:'Young Serif','YS fallback',Georgia,serif;--sans:'Schibsted Grotesk','SG fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html{background:#fff;color-scheme:light}body{font:400 16px/1.45 var(--sans);color:var(--ink);background:var(--bg);min-height:100vh;min-height:100svh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.view{display:none;min-height:100vh;min-height:100svh}.view.on{display:block}
+.col{max-width:480px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+/* start screen */
+#vHome{background:var(--splash)}
+#vHome.on{display:flex;flex-direction:column}
+.splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 24px}
+.icon{width:64px;height:64px}
+.splash h1{font:400 44px/1 var(--serif);letter-spacing:-.01em;margin-top:16px}
+.splash .lede{font:400 22px/1.3 var(--sans);margin-top:12px;max-width:17em}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:160px;min-height:48px;padding:0 28px;border-radius:999px;font:600 16px var(--sans);background:var(--ink);color:#fff;transition:transform .1s}
+.pill:active{transform:scale(.97)}
+.pill.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill[disabled]{background:#bdbdb8;color:#fff;cursor:default}
+.pill.out[disabled]{background:transparent;color:#a3a39d;box-shadow:inset 0 0 0 1px #c4c4bf}
+.splash .pill{margin-top:28px}
+.textbtn{min-height:44px;padding:0 12px;font:600 15px var(--sans);text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.splash .textbtn{margin-top:8px}
+.meta{margin-top:24px;font:600 14px/1.45 var(--sans)}
+.meta span{display:block;font-weight:400}
+.meta .by{font-size:13px;color:#3d4a40;margin-top:6px}
+.homefoot{text-align:center;padding:16px 16px calc(20px + env(safe-area-inset-bottom));font-size:13px;color:#3d4a40}
+.homefoot nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px}
+.homefoot button{min-height:40px;text-decoration:underline;text-underline-offset:3px}
+
+/* game header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px}
+.top h2{flex:1;text-align:center;font:400 20px var(--serif)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}
+.ic svg{width:22px;height:22px}
+.snd .s-off{display:none}.snd[aria-pressed=false] .s-on{display:none}.snd[aria-pressed=false] .s-off{display:block}
+/* progress: 3 segments */
+.prog{display:flex;justify-content:center;gap:4px;margin:8px 0 0}
+.prog i{display:block;width:32px;height:4px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+
+/* item */
+.itemhead{text-align:center;margin:6px 0 0}
+.itemhead .nm{font:700 15px/1.25 var(--sans);text-wrap:balance}
+.itemhead .pr{font:800 28px/1.1 var(--sans);letter-spacing:-.01em;margin-top:1px;font-variant-numeric:tabular-nums}
+.kick{text-align:center;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.ask{text-align:center;font:600 16px/1.3 var(--sans);margin:6px 0 2px;text-wrap:balance}
+.ask:focus{outline:none}
+.sub{text-align:center;font:400 14px/1.35 var(--sans);color:var(--mut);margin:0 0 8px}
+.sub.b{font-weight:700;color:var(--ink)}
+
+/* tiles: numbered slots + drag */
+.edge{display:flex;justify-content:space-between;font:700 11px/14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 4px 30px}
+.edge.b{margin:4px 0 0 30px}
+.board{display:grid;grid-template-columns:22px 1fr;gap:6px 8px;list-style:none;position:relative}
+.board>li{display:contents}
+.slotno{align-self:center;text-align:center;font:800 15px var(--sans);color:var(--mut);font-variant-numeric:tabular-nums}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;width:100%;min-height:56px;padding:7px 10px 7px 12px;border-radius:6px;background:var(--tile);text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.08);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;position:relative;will-change:transform;transition:transform .12s,background-color .2s,color .2s}
+.tile .w{display:block;font:600 15px/1.2 var(--sans)}
+.tile .l{display:block;font:400 13px/1.25 var(--sans);color:#5a5a56;margin-top:2px}
+.tile .rt{display:flex;align-items:center;gap:6px;justify-self:end}
+.tile .m{font:800 15px var(--sans);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .m.off{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.tile .grip{display:block;width:16px;height:20px;color:#9a9a93}
+.tile.ok .grip,.tile.done .grip{display:none}
+.tile.ok{background:var(--ok);color:#fff;cursor:default}.tile.ok .l{color:#fff}
+.tile.near{background:var(--near);color:var(--ink)}.tile.near .l{color:#3d2e0c}.tile.near .grip{color:#6b5216}
+.tile.sel{outline:2px solid var(--ink);outline-offset:-2px;background:#dcdbd3;color:var(--ink)}
+.tile.grab{outline:2px dashed var(--ink);outline-offset:-2px}
+.tile.drag{z-index:5;cursor:grabbing;box-shadow:0 8px 20px rgba(0,0,0,.18);transform-origin:center;transition:none!important}
+.tile.drag.lift{scale:1.03}
+.tile.shift{transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+.tile.settle{transition:transform .12s ease-out}
+.coach-hand{position:absolute;right:28px;top:50%;width:26px;height:26px;margin-top:-6px;pointer-events:none;opacity:0;color:var(--ink)}
+.tile.coach{animation:coach 1.6s ease-in-out 2}
+.tile.coach .coach-hand{animation:hand 1.6s ease-in-out 2}
+@keyframes coach{0%,15%{transform:translateY(0)}45%,60%{transform:translateY(calc(-100% - 6px))}90%,100%{transform:translateY(0)}}
+@keyframes hand{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+.tile.flip{animation:flip .5s ease-in-out both}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.04)}100%{transform:scaleY(1)}}
+.board.shake{animation:shake .5s}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.tile.pop{animation:pop .12s}
+@keyframes pop{50%{transform:scale(1.03)}}
+.tile.win{animation:bounce .9s ease both}
+@keyframes bounce{0%,20%{transform:translateY(0)}40%{transform:translateY(-10px)}50%{transform:translateY(4px)}60%{transform:translateY(-4px)}80%,100%{transform:translateY(0)}}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:12px}
+/* Check stays reachable with large text: the button row sticks to the bottom when the board runs past the screen */
+#act1 .actions,#act3 .actions{position:sticky;bottom:0;z-index:4;background:var(--bg);margin-top:4px;padding:8px 0}
+/* when the page has to scroll, a swipe on a tile scrolls the page: drag starts from the dots right away, or after a short hold anywhere on the tile */
+.board.scrolly .tile{touch-action:pan-y}
+.board.scrolly .tile .rt{touch-action:none;align-self:stretch;margin:-7px -10px -7px 0;padding:7px 10px 7px 8px}
+.note{text-align:center;font-size:14px;line-height:1.45;color:var(--ink2);margin-top:12px}
+.note:empty{display:none}
+.math{display:grid;gap:2px;max-width:340px;margin:12px auto 0;font-size:14px;color:var(--ink2);text-align:left;font-variant-numeric:tabular-nums}
+.math:empty{display:none}
+.math div{display:flex;justify-content:space-between;gap:10px}
+.math b{font-weight:700;color:var(--ink);white-space:nowrap}
+
+/* size it */
+.pad{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:2px 0 calc(8px + env(safe-area-inset-bottom))}
+.display{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin:0 auto;font:800 42px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.display.empty{color:#b9b9b3}
+.display.shake{animation:shake .5s}
+.dots{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.range{text-align:center;font-size:14px;color:var(--ink2);font-weight:600}
+.rule{text-align:center;font-size:13px;color:var(--mut)}
+.rows{display:grid;gap:6px;margin:0 0 6px}
+.rows:empty{display:none}
+.row{display:grid;grid-template-columns:1fr 52px 1fr;gap:6px}
+.row>div{min-height:44px;border-radius:6px;display:grid;place-items:center;font:700 15px var(--sans);font-variant-numeric:tabular-nums;background:var(--tile)}
+.row .ar{font-size:20px}
+.row.ok>div{background:var(--ok);color:#fff}
+.row .hot{background:var(--near);color:var(--ink)}
+.row .warm{background:#ecd9a8}
+.row .cold{background:var(--key)}
+.row.in>div{animation:flip .5s ease-in-out both}
+.row.in>div:nth-child(2){animation-delay:.15s}.row.in>div:nth-child(3){animation-delay:.3s}
+.hintrow{padding:8px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1.35 var(--sans);text-align:center;color:var(--ink2)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.keys button{min-height:48px;border-radius:6px;background:var(--key);font:700 20px var(--sans)}
+.keys button:active{background:#cfcec7}
+.keys button[aria-disabled=true]{color:#b9b9b3;background:#eeede8}
+.keys .go{grid-column:1/-1;background:var(--ink);color:#fff;font-size:15px}
+.keys .go[disabled]{background:#bdbdb8}
+#done2{text-align:center}
+#done2 .pill{margin-top:12px}
+
+/* compact phones (iPhone SE inside an in-app browser is about 375x548) */
+@media (max-height:640px){
+  .prog{margin-top:4px}
+  .itemhead{margin-top:4px}
+  .itemhead .nm{font-size:14px;line-height:1.2}
+  .itemhead .pr{font-size:22px}
+  .kick{margin-top:8px}
+  .ask{margin:2px 0}
+  .sub{margin-bottom:4px}
+  .edge{margin-bottom:2px}.edge.b{margin-top:2px}
+  .board{row-gap:4px}
+  .tile{min-height:48px;padding-top:5px;padding-bottom:5px}
+  .actions{margin-top:8px}
+  #act1 .actions,#act3 .actions{margin-top:2px;padding-top:6px}
+  .actions .pill{min-height:44px}
+  .keys{gap:5px;margin-top:6px}
+  .keys button{min-height:42px}
+  .display{min-height:46px;font-size:36px}
+  .dots{margin:2px 0 4px}
+  .range,.rule{line-height:1.25}
+  .pad{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+
+/* results */
+.res{text-align:center;padding-top:20px}
+.praise{font:400 34px/1.1 var(--serif)}
+.big{margin-top:6px;font:800 56px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font:600 16px var(--sans);color:var(--mut);letter-spacing:0;margin-left:2px}
+.title-line{margin-top:8px;font:400 22px/1.2 var(--serif)}.streak{font-size:14px;color:var(--ink2);margin-top:6px}
+.stamp{display:inline-block;margin-top:8px;padding:4px 8px;border:2px solid var(--ok);border-radius:3px;color:var(--ok);font:800 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg);animation:stampIn .35s .6s ease-out both}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-3deg) scale(1.6)}100%{opacity:1;transform:rotate(-3deg) scale(1)}}
+.res .pill{margin-top:16px}
+.next{margin-top:14px;font-size:14px;color:var(--mut)}
+.next b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tease{font-size:13px;color:var(--mut);margin-top:2px}
+.res .wow{font:400 20px/1.25 var(--serif);text-wrap:balance;max-width:22em;margin:14px auto 0}
+.res .wow:empty{display:none}
+.after{text-align:center;margin-top:28px}
+.after .pill{margin-top:0}
+.after .textbtn{display:block;margin:6px auto 0}
+.rankline{font-size:14px;color:var(--ink2);margin-top:4px}
+.rankline b{font-weight:700}
+.punch{display:flex;justify-content:flex-start;gap:4px;margin-top:8px}
+.punch i{width:16px;height:6px;border-radius:2px;background:var(--line)}
+.punch i.on{background:var(--ink)}
+.sheet p.today{font-size:14px;margin-top:8px}
+
+/* receipt card: the one keepsake */
+.receipt{position:relative;margin:20px auto 0;max-width:380px;background:#f1f1ed;padding:24px 18px 26px;text-align:left;font-variant-numeric:tabular-nums}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:8px;background:linear-gradient(135deg,#fff 33.3%,transparent 33.3%) 0 0/12px 8px repeat-x,linear-gradient(225deg,#fff 33.3%,transparent 33.3%) 0 0/12px 8px repeat-x}
+.receipt::before{top:0}
+.receipt::after{bottom:0;transform:rotate(180deg)}
+.rc-h{text-align:center;padding-bottom:10px;border-bottom:1px solid #cfcfc9;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.rc-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #cfcfc9;font:700 15px/1.3 var(--sans)}
+.rc-item b{font-weight:800;white-space:nowrap}
+.rc-item small{display:block;font:400 12px var(--sans);color:var(--mut)}
+.est{font-size:12px;color:var(--mut);margin-top:10px}
+.trail{margin:16px 0 6px}
+.track{position:relative;height:10px;margin-bottom:4px;background:repeating-linear-gradient(90deg,#b9b9b3 0 4px,transparent 4px 8px) 0 50%/100% 1px no-repeat}
+.coin{position:absolute;top:1px;left:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink);transition:left .26s cubic-bezier(.3,.7,.3,1)}
+.bar{display:flex;gap:2px;height:14px;border-radius:2px;overflow:hidden;background:#e7e6e0}
+.bar i{display:block;flex:0 1 auto;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rv .bar i:not(.go){width:0!important}
+.rv .line,.rv .rest{opacity:0;transform:translateY(6px)}
+.line.in,.rest.in{opacity:1;transform:none;transition:opacity .25s,transform .25s}
+.rv .est{opacity:0}
+.lhead{display:flex;justify-content:space-between;gap:12px;padding:0 24px 2px 20px;font:600 11px/14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.line{border-top:1px solid #cfcfc9}
+.line:first-child{border-top:0}
+.line>button{display:grid;grid-template-columns:10px 1fr auto 14px;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 0;text-align:left}
+.line .sw{width:10px;height:10px;border-radius:2px}
+.line .nm{font:600 15px/1.2 var(--sans)}
+.line .nm small{display:block;font:400 12px/1.3 var(--sans);color:var(--mut)}
+.line .amt{font:700 15px var(--sans);text-align:right}
+.line .amt small{display:block;font:400 12px var(--sans);color:var(--mut)}
+.line .chev{color:var(--mut);transition:transform .2s}
+.line.open .chev{transform:rotate(90deg)}
+.line .more{display:none;padding:0 0 12px 20px;font-size:14px;color:var(--ink2)}
+.line.open .more{display:block}
+.more p+p{margin-top:4px}
+.conf{font-weight:700}
+.conf.high{color:var(--ok)}.conf.low{color:#a3401c}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:var(--ink2);text-underline-offset:3px}
+.rest{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0 20px;border-top:1px solid #cfcfc9;font-size:13px;color:var(--mut)}
+.argue{display:block;margin:12px auto 0;min-height:44px;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);text-align:center}
+.foot button{min-height:40px;text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(255,255,255,.6)}
+.sheet.on{display:flex}
+.sheet .in{position:relative;width:100%;max-width:480px;max-height:88vh;max-height:88svh;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:8px;box-shadow:0 4px 23px rgba(0,0,0,.2);padding:24px 20px 24px}
+.sheet h3{font:400 28px/1.1 var(--serif);margin-bottom:4px;padding-right:40px}
+.sheet .skick{font:400 18px var(--sans);margin-bottom:12px}
+.srow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin-top:12px;padding:0 14px;border-radius:6px;background:var(--tile);font:600 15px var(--sans);text-align:left}
+.srow b{font-weight:700}
+.srow+.srow{margin-top:6px}
+.sheet p,.sheet li{font-size:15px;color:var(--ink2);margin-top:8px}
+.sheet ul{padding-left:20px}
+.sheet .x{position:absolute;top:8px;right:8px}
+.sheet h4{font:700 15px var(--sans);margin-top:16px}
+.ex{display:grid;gap:4px;margin-top:8px;max-width:260px}
+.ex div{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:center;min-height:32px;padding:0 10px;border-radius:4px;background:var(--tile);font:600 13px var(--sans)}
+.ex .o{background:var(--ok);color:#fff}.ex .y{background:var(--near)}
+.sheet textarea{width:100%;min-height:110px;margin-top:12px;padding:12px;border-radius:6px;border:1px solid var(--line);font:400 16px/1.45 var(--sans);color:var(--ink);resize:vertical}
+.sheet .pill{margin-top:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal .dow{font:600 11px var(--sans);color:var(--mut);text-align:center;padding-bottom:2px}
+.cal .mo{grid-column:1/-1;font:700 15px var(--sans);margin:12px 0 2px}
+.cal .mo:first-child{margin-top:0}
+.cal button{position:relative;aspect-ratio:1;min-height:44px;border-radius:6px;background:var(--tile);font:700 15px var(--sans);font-variant-numeric:tabular-nums}
+.cal button .d{position:absolute;top:3px;left:5px;font:600 10px var(--sans);opacity:.75}
+.cal button.g{background:var(--ok);color:#fff}
+.cal button.a{background:var(--near)}
+.cal button.l{background:#d4d3cc}
+.cal button.lock{background:transparent;box-shadow:inset 0 0 0 1px #c4c4bf;color:#b3b3ad;cursor:default}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal button .sh{position:absolute;top:3px;right:4px;width:10px;height:12px}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend .g{background:var(--ok)}.legend .a{background:var(--near)}.legend .l{background:#d4d3cc}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;margin:12px 0 4px}
+.st4 b{display:block;font:700 30px/1 var(--sans);font-variant-numeric:tabular-nums}
+.st4 small{display:block;font-size:12px;line-height:1.25;color:var(--ink2);margin-top:4px}
+.dist{display:grid;gap:6px;margin-top:10px}
+.dist div{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font-size:13px}
+.dist span{color:var(--ink2)}
+.dist i{display:block;height:22px;min-width:24px;width:0;border-radius:3px;background:var(--sel);color:#fff;font:700 13px/22px var(--sans);font-style:normal;text-align:right;padding-right:7px;transition:width .4s ease-out}
+.dist i.today{background:var(--ok)}
+.sheet p.stnote{font-size:14px;margin-top:14px}
+#sPast .in{padding-left:14px;padding-right:14px}
+#sShield .pill{display:flex;margin:16px auto 0}
+#sShield .pill+.pill{margin-top:12px}
+body.locked{overflow:hidden}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;padding:12px 16px;border-radius:4px;background:var(--ink);color:#fff;font:700 14px var(--sans);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<!-- START -->
+<section class="view on" id="vHome" aria-labelledby="homeH">
+  <div class="splash">
+    <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="10" rx="2" fill="#121212"/><rect x="8" y="27" width="34" height="10" rx="2" fill="#367a49"/><rect x="8" y="42" width="21" height="10" rx="2" fill="#d6a238"/></svg>
+    <h1 id="homeH">Dollar Trail</h1>
+    <p class="lede" id="homeLede">Where your money goes. One price a day.</p>
+    <button class="pill" id="start">Play</button>
+    <button class="textbtn" id="pastBtn">Play past days</button>
+    <div class="meta" id="homeMeta"></div>
+  </div>
+  <div class="homefoot"><nav><button data-sheet="sHelp">How to play</button><button data-sheet="sAbout">About</button></nav></div>
+</section>
+
+<!-- PLAY -->
+<section class="view" id="vPlay" aria-label="Today's puzzle">
+  <header class="top"><div class="in">
+    <button class="ic" id="back" aria-label="Back to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ic snd" data-snd aria-label="Sound" aria-pressed="true"><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <h2>Dollar Trail</h2>
+    <button class="ic" data-stats aria-label="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor"/><rect x="16" y="3" width="4" height="17" rx="1" fill="currentColor"/></svg></button>
+    <button class="ic" data-sheet="sHelp" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg></button>
+  </div></header>
+  <div class="col">
+    <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="itemhead" id="itemhead"></div>
+
+    <div id="act1">
+      <h3 class="kick">Rank it</h3>
+      <p class="ask" tabindex="-1" id="ask1"></p>
+      <p class="sub" id="sub1">Drag to put them in order.</p>
+      <div class="edge" aria-hidden="true"><span>Most $ ▲</span></div>
+      <ol class="board sortable" id="ladder" aria-label="Who gets paid, most money first" aria-describedby="dragHelp"></ol>
+      <div class="edge b" aria-hidden="true"><span>Least $ ▼</span></div>
+      <p class="sr" id="dragHelp">To move a tile with a keyboard, press Space to pick it up, use the up and down arrows, then press Space to drop it. Or tap two tiles to swap them.</p>
+      <div class="actions"><button class="pill" id="check">Check order</button></div>
+      <p class="sr" id="live1" aria-live="assertive"></p>
+    </div>
+
+    <div id="act2" hidden>
+      <h3 class="kick">Size it</h3>
+      <p class="ask" tabindex="-1" id="ask2"></p>
+      <p class="sub" id="sub2"></p>
+      <div class="rows" id="rows"></div>
+      <p class="sr" id="live2" aria-live="polite"></p>
+      <div class="pad">
+        <div id="play2">
+          <div class="display empty" id="disp"></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <div class="range" id="range"></div>
+          <div class="rule">6 guesses. Get within 5%.</div>
+          <div class="keys" id="keys" aria-label="Keypad"></div>
+        </div>
+        <div id="done2" hidden>
+          <p class="note" id="note2"></p>
+          <button class="pill" id="toAct3">Next: the lever</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="act3" hidden>
+      <h3 class="kick">The lever</h3>
+      <p class="ask" tabindex="-1" id="ask3"></p>
+      <p class="sub" id="sub3">Drag them in order. Same sales either way.</p>
+      <div class="edge" aria-hidden="true"><span>Most profit ▲</span></div>
+      <ol class="board sortable" id="levers" aria-label="Moves, most profit first" aria-describedby="dragHelp"></ol>
+      <div class="edge b" aria-hidden="true"><span>Least ▼</span></div>
+      <div class="actions"><button class="pill" id="check3">Check order</button><button class="pill" id="toRes" hidden>See results</button></div>
+      <div class="math" id="note3" aria-live="polite"></div>
+      <p class="sr" id="live3" aria-live="assertive"></p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="vRes" aria-label="Your results">
+  <header class="top"><div class="in">
+    <button class="ic" id="back2" aria-label="Back to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ic snd" data-snd aria-label="Sound" aria-pressed="true"><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <h2>Dollar Trail</h2>
+    <button class="ic" data-stats aria-label="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor"/><rect x="16" y="3" width="4" height="17" rx="1" fill="currentColor"/></svg></button>
+    <button class="ic" data-sheet="sHelp" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg></button>
+  </div></header>
+  <div class="col">
+    <div class="res" id="resTop" tabindex="-1"></div>
+    <div class="after">
+      <button class="pill out" id="openRc" aria-expanded="false" aria-controls="receipt">See where your money went</button>
+      <button class="textbtn" id="again">Play past days</button>
+    </div>
+    <div class="receipt" id="receipt" hidden></div>
+    <div class="foot"><p>Estimates from public data. Not affiliated with any company named.</p><button data-sheet="sAbout">About</button></div>
+  </div>
+</section>
+</div>
+
+<!-- sheets -->
+<div class="sheet" id="sHelp" role="dialog" aria-modal="true" aria-labelledby="hHelp"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hHelp">How to play</h3>
+  <button class="srow" id="sndRow" aria-pressed="true">Sound <b id="sndState">On</b></button>
+  <p class="skick" style="margin-top:14px">Follow one everyday price in three steps.</p>
+  <h4>1. Rank it</h4>
+  <p>Drag the five who get paid, most money on top.</p>
+  <div class="ex" id="helpEx" aria-hidden="true"></div>
+  <p>Green is locked. Amber is one spot off.</p>
+  <h4>2. Size it</h4>
+  <p>Guess one slice in dollars. 6 guesses, get within 5%.</p>
+  <h4>3. The lever</h4>
+  <p>Drag three moves from most to least profit added. The number you need is on each card.</p>
+  <p>Miss a day? Use a streak shield to play it from Play past days and keep your streak. You earn one every 7 days in a row.</p>
+  <p>A new puzzle every day. Fewer tries, better score.</p>
+  <button class="pill" data-close>Got it</button>
+</div></div>
+<div class="sheet" id="sPast" role="dialog" aria-modal="true" aria-labelledby="hPast"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hPast">Past days</h3>
+  <p id="pastNote"></p>
+  <div class="cal" id="arch"></div>
+  <div class="legend" aria-hidden="true"><span><i class="g"></i>80+</span><span><i class="a"></i>50 to 79</span><span><i class="l"></i>Under 50</span></div>
+</div></div>
+<div class="sheet" id="sStats" role="dialog" aria-modal="true" aria-labelledby="hStats"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hStats">Stats</h3>
+  <div id="rankBox"></div>
+  <div class="st4" id="st4"></div>
+  <h4>Score distribution</h4>
+  <div class="dist" id="dist"></div>
+  <p class="stnote" id="stnote"></p>
+</div></div>
+<div class="sheet" id="sShield" role="dialog" aria-modal="true" aria-labelledby="hShield"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hShield">Save your streak?</h3>
+  <p id="shieldQ"></p>
+  <button class="pill" id="useShield">Use a shield</button>
+  <button class="pill out" id="noShield">Just play it</button>
+</div></div>
+<div class="sheet" id="sAbout" role="dialog" aria-modal="true" aria-labelledby="hAbout"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hAbout">About</h3>
+  <p>Dollar Trail is a daily game about the money behind everyday things. Consultants break a price into pieces to see who really earns what. This is that habit, in three minutes a day.</p>
+  <p>Made by Meesam Merchant, a business student in Toronto. A team of AI agents helped with research, design and testing.</p>
+  <button class="srow" data-sheet="sMethod">How we estimate <b aria-hidden="true">›</b></button>
+  <button class="srow" data-sheet="sPrivacy">Privacy <b aria-hidden="true">›</b></button>
+  <button class="srow" data-sheet="sTerms">Disclaimer <b aria-hidden="true">›</b></button>
+</div></div>
+<div class="sheet" id="sMethod" role="dialog" aria-modal="true" aria-labelledby="hMethod"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hMethod">How we estimate</h3>
+  <p>Each slice comes from public sources: annual reports, franchise disclosures, government tax pages, industry averages and published teardowns. Every slice on the receipt shows its source, or says when it's our own reasoning.</p>
+  <p>High confidence means a published figure for this exact thing, like a tax rate or an airport fee. Medium means a published average applied to this item. Low means our own reasoning from partial data.</p>
+  <p>Slices are ranked by our best estimate. Rent and wages are spread per item, so they depend on how many a shop sells. Taxes show who collects them. Small leftovers, like card fees and bills, sit in "everyone else" and aren't ranked.</p>
+  <p>These are estimates, not any company's real books. If you know better, tap "Dispute a number" at the bottom of the receipt.</p>
+</div></div>
+<div class="sheet" id="sPrivacy" role="dialog" aria-modal="true" aria-labelledby="hPrivacy"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hPrivacy">Privacy</h3>
+  <p>Dollar Trail has no accounts, no ads, no analytics and no cookies.</p>
+  <p>Your streak, scores, streak shields and sound setting are saved in your browser's local storage. They never leave your device, and clearing your browser data removes them.</p>
+  <p>The fonts load from Google Fonts, which receives your IP address, like any web request. The web host keeps standard server logs (IP address, browser, time) for security.</p>
+  <p>Your result only leaves your device if you tap Share. It holds your score, not your name. A number you dispute stays on your device unless you choose to send it.</p>
+  <p>Dollar Trail is meant for people 13 and older and doesn't knowingly collect anything from anyone.</p>
+  <p>Last updated December 25, 2026.</p>
+</div></div>
+<div class="sheet" id="sTerms" role="dialog" aria-modal="true" aria-labelledby="hTerms"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hTerms">Disclaimer</h3>
+  <p>Dollar Trail is a game for fun and learning. Every split is an estimate built from public sources and may be wrong. None of it is any company's actual costs, prices or profits, and none of it is financial, tax or investment advice.</p>
+  <p>Company and product names belong to their owners and are used only to say which product each puzzle is about. Dollar Trail is not affiliated with, sponsored by or endorsed by any of them.</p>
+  <p>Each price source says where the price came from. Prices change over time.</p>
+  <p>If you spot an error, tap "Dispute a number" at the bottom of the receipt. Confirmed errors get fixed.</p>
+</div></div>
+<div class="sheet" id="sArgue" role="dialog" aria-modal="true" aria-labelledby="hArgue"><div class="in">
+  <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h3 id="hArgue">Dispute a number</h3>
+  <p id="argueQ"></p>
+  <label class="sr" for="argueT">Your correction</label>
+  <textarea id="argueT" placeholder="Which slice, what you think it is, and your source. Please leave out personal details."></textarea>
+  <button class="pill" id="argueCopy">Copy</button>
+  <p class="src">Preview: sending isn't switched on yet. At launch this goes to a corrections inbox.</p>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="data">[{"n":1,"id":"D1","item":"A month of Netflix Standard (no ads)","price":18.99,"cur":"CAD","place":"in Ontario, before tax","cat":"home","psrc":"Netflix Canada lists Standard at $18.99 a month before tax (no change in 2026; MobileSyrup, Mar 2026)","purl":"https://help.netflix.com/pl/node/24926/ca","wow":"Netflix's profit beats its engineers and marketing combined.","slices":[{"who":"The studios, writers & actors","label":"make the shows","amt":6.9,"lo":6.0,"hi":7.8,"conf":"medium","logic":"Netflix spent 36% of 2025 revenue on shows and films ($16.4B of $45.2B), applied to your bill.","src":"Netflix Q4 2025 shareholder letter (full-year 2025 results)","url":"https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf","tie":false},{"who":"Netflix","label":"keeps as profit","amt":4.62,"lo":3.8,"hi":5.6,"conf":"medium","logic":"Netflix kept 24% of 2025 revenue as profit ($11.0B), a company-wide figure applied here.","src":"Netflix Q4 2025 shareholder letter (full-year 2025 results)","url":"https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf","tie":false},{"who":"Crews, servers & card networks","label":"make and stream it","amt":2.88,"lo":2.4,"hi":3.3,"conf":"medium","logic":"Other costs of making and delivering shows (licensing, servers, support, card fees) took 15.2% of revenue.","src":"Netflix Q4 2025 shareholder letter (cost of revenues less content amortization)","url":"https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf","tie":false},{"who":"Netflix's engineers","label":"build the app","amt":1.43,"lo":1.1,"hi":1.7,"conf":"medium","logic":"Technology and development took 7.5% of 2025 revenue ($3.4B).","src":"Netflix Q4 2025 shareholder letter (full-year 2025 results)","url":"https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf","tie":false},{"who":"Ad platforms & billboards","label":"marketing","amt":1.39,"lo":1.05,"hi":1.7,"conf":"medium","logic":"Marketing took 7.3% of 2025 revenue ($3.3B), almost the same as engineering.","src":"Netflix Q4 2025 shareholder letter (full-year 2025 results)","url":"https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf","tie":true}],"rest":1.77,"lever":[{"move":"Raise price 5%","clue":"Price: $18.99 a month","math":"5% of $18.99","profit_change":0.95},{"move":"Cut spending on shows 10%","clue":"Shows cost $6.90 a month","math":"10% of $6.90","profit_change":0.69},{"move":"Cut marketing 10%","clue":"Marketing costs $1.39 a month","math":"10% of $1.39","profit_change":0.14}],"best":0,"owner":"Netflix's CEO","ask":1},{"n":2,"id":"B1","item":"A 14 km UberX ride across Toronto","price":22.05,"cur":"CAD","place":"in Toronto, before tax","cat":"transport","psrc":"Estimate from Uber's Toronto UberX rates: $3.17 base + 14 km at $0.81 + 28 min at $0.18 = $19.55 fare, plus $2.06 booking fee and $0.44 city fees; before tax","purl":"https://www.toronto.ca/legdocs/mmis/2024/ex/comm/communicationfile-177743.pdf","wow":"Uber keeps about half what your driver earns, before car costs.","slices":[{"who":"The driver","label":"drives you there","amt":12.69,"lo":10.0,"hi":14.0,"conf":"medium","logic":"Keeps 75% of the fare after Uber's 25%, minus gas. Car costs still come out of this.","src":"Uber Toronto UberX driver addendum (filed with City of Toronto)","url":"https://www.toronto.ca/legdocs/mmis/2024/ex/comm/communicationfile-177743.pdf","tie":false},{"who":"Uber","label":"runs the app","amt":6.45,"lo":5.4,"hi":9.5,"conf":"medium","logic":"25% of the fare plus the $2.06 booking fee, minus card fees. Upfront pricing can push it higher.","src":"Uber Toronto UberX driver addendum (filed with City of Toronto)","url":"https://www.toronto.ca/legdocs/mmis/2024/ex/comm/communicationfile-177743.pdf","tie":false},{"who":"The gas station","label":"fuels the car","amt":1.97,"lo":1.0,"hi":2.6,"conf":"low","logic":"About 17 km with the pickup drive, at 8 L/100 km and about $1.45 a litre.","src":"CP24: GTA gas prices, Dec 17 2026","url":"https://www.cp24.com/local/toronto/2026/12/17/cost-of-gas-diesel-in-the-gta-could-jump-by-8-or-even-9-cents-a-litre-by-saturday-analyst-says/","tie":false},{"who":"Visa, Mastercard & the banks","label":"card swipe fees","amt":0.5,"lo":0.32,"hi":0.64,"conf":"medium","logic":"Online card fees run 1.45% to 2.54% of the charge; Uber pays them from its cut.","src":"BDC: your primer on credit card fees (card-not-present rates)","url":"https://www.bdc.ca/en/articles-tools/money-finance/manage-finances/your-primer-on-credit-card-fees-transactions","tie":false},{"who":"City of Toronto","label":"licenses ride-hailing","amt":0.44,"lo":0.44,"hi":0.44,"conf":"high","logic":"Per-trip city fee $0.34 plus $0.10 accessibility fee, passed on in the fare.","src":"City of Toronto ride-hail driver earnings report, 2024","url":"https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251343.pdf","tie":true}],"rest":0.0,"lever":[{"move":"Raise fares 10%","clue":"Uber keeps 25% of a $19.55 fare","math":"25% of 10% of $19.55","profit_change":0.49},{"move":"Raise the booking fee 30%","clue":"Booking fee: $2.06, all Uber's","math":"30% of $2.06","profit_change":0.62},{"move":"Take a 27% service fee, not 25%","clue":"Fare before the booking fee: $19.55","math":"2% of $19.55","profit_change":0.39}],"best":1,"owner":"Uber's CEO","ask":1},{"n":3,"id":"D2","item":"A copy of GTA VI (PS5, digital)","price":109.99,"cur":"CAD","place":"in Ontario, before tax","cat":"tech","psrc":"Standard Edition is $109.99 before tax in Canada (iPhone in Canada, pre-orders June 2026; launched Nov 19, 2026)","purl":"https://www.iphoneincanada.ca/2026/06/25/grand-theft-auto-6-pre-orders-live-canada/","wow":"Sony likely earns more per copy than the game cost to make.","slices":[{"who":"Take-Two (Rockstar's owner)","label":"keeps as profit","amt":43.28,"lo":28.0,"hi":60.0,"conf":"low","logic":"What's left after Sony, build cost, ads and head office; Take-Two doesn't publish per-game numbers.","src":"Take-Two FY2026 results (estimate from public data)","url":"https://www.businesswire.com/news/home/20260521450562/en/Take-Two-Interactive-Software-Inc.-Reports-Results-for-Fourth-Quarter-and-Fiscal-Year-2026","tie":false},{"who":"Sony (PlayStation Store)","label":"sells the download","amt":33.0,"lo":27.5,"hi":33.0,"conf":"medium","logic":"PlayStation's standard store cut is 30%, as described in lawsuits; big publishers may pay less.","src":"Game Developer (Nov 2026) on the PlayStation Store lawsuit","url":"https://www.gamedeveloper.com/console/playstation-emerges-victorious-in-a-2-6-billion-lawsuit-alleging-a-digital-monopoly","tie":false},{"who":"Rockstar's game makers","label":"build the game","amt":21.45,"lo":7.15,"hi":35.75,"conf":"low","logic":"Analysts guess a US$1-1.5B budget; we spread US$1.5B over 100M lifetime copies.","src":"GamingBolt (May 2026) on analyst budget estimates","url":"https://gamingbolt.com/grand-theft-auto-6-was-expensive-says-take-two-ceo-as-analysts-estimate-up-to-1-5-billion-cost","tie":false},{"who":"Take-Two's head office","label":"execs, lawyers, admin","amt":10.11,"lo":7.7,"hi":12.32,"conf":"medium","logic":"Take-Two spent 13.1% of FY2026 revenue on general and admin costs, applied after Sony's cut.","src":"Take-Two FY2026 results (G&A $874.4M of $6,656.4M revenue)","url":"https://www.businesswire.com/news/home/20260521450562/en/Take-Two-Interactive-Software-Inc.-Reports-Results-for-Fourth-Quarter-and-Fiscal-Year-2026","tie":false},{"who":"Ads & billboards","label":"marketing","amt":2.15,"lo":1.07,"hi":7.15,"conf":"low","logic":"A Miami official put marketing at 'at least' US$150M; spread over 100M copies.","src":"Tech4Gamers (Oct 2026), citing a Miami-Dade commissioner","url":"https://tech4gamers.com/gta-6-marketing-budget-over-150-million/","tie":false}],"rest":0.0,"lever":[{"move":"Raise price 5%","clue":"Take-Two keeps 70% of a $109.99 sale","math":"70% of 5% of $109.99","profit_change":3.85},{"move":"Spend 20% less making the game","clue":"Build cost per copy: $21.45","math":"20% of $21.45","profit_change":4.29},{"move":"Get Sony's fee to 25%, not 30%","clue":"Price: $109.99","math":"5% of $109.99","profit_change":5.5}],"best":2,"owner":"Take-Two's CEO","ask":3},{"n":4,"id":"D3","item":"A Big Mac","price":8.17,"cur":"CAD","place":"in Canada, before tax","cat":"food","psrc":"The Economist's Big Mac index lists C$8.17 for Canada (July 2026), used as the menu price before tax","purl":"https://statisticsoftheworld.com/series/ECON.L.BIGMAC.LOCAL.M","wow":"McDonald's HQ likely earns more per burger than the owner.","slices":[{"who":"The beef, bun & box suppliers","label":"supply the burger","amt":2.53,"lo":2.3,"hi":2.8,"conf":"medium","logic":"At McDonald's own restaurants, food and paper cost 31% of sales in 2025.","src":"McDonald's 2025 income statement (common-size)","url":"https://www.stock-analysis-on.net/NYSE/Company/McDonalds-Corp/Common-Size/Income-Statement","tie":false},{"who":"The crew","label":"cooks and serves it","amt":2.45,"lo":2.1,"hi":2.75,"conf":"medium","logic":"Pay and benefits were 30% of sales at McDonald's own restaurants in 2025.","src":"McDonald's 2025 income statement (common-size)","url":"https://www.stock-analysis-on.net/NYSE/Company/McDonalds-Corp/Common-Size/Income-Statement","tie":true},{"who":"McDonald's HQ","label":"landlord + brand fee","amt":1.16,"lo":1.0,"hi":1.3,"conf":"medium","logic":"Owners pay rent plus a 4-5% royalty; HQ took about 14 cents per dollar in 2025.","src":"Business Model Analyst (2026), from McDonald's filings and FDD","url":"https://businessmodelanalyst.com/mcdonalds-q2-2026-guest-counts-landlord-margin/","tie":false},{"who":"The franchise owner","label":"runs the restaurant","amt":0.65,"lo":0.3,"hi":0.9,"conf":"low","logic":"Owners clear about 25% before rent (2026 FDD); after HQ, upkeep and loans, maybe 8%.","src":"Business Model Analyst (2026), from McDonald's FDD (estimate from public data)","url":"https://businessmodelanalyst.com/mcdonalds-q2-2026-guest-counts-landlord-margin/","tie":false},{"who":"Visa, Mastercard & the banks","label":"card swipe fees","amt":0.16,"lo":0.08,"hi":0.2,"conf":"medium","logic":"Card fees run about 2% of the sale once the processor's cut is added.","src":"Department of Finance Canada, credit card fee agreement","url":"https://www.canada.ca/en/department-finance/news/2024/10/government-reduces-credit-card-fees-by-27-per-cent-for-small-business-owners.html","tie":false}],"rest":1.22,"lever":[{"move":"Cut food and paper costs 10%","clue":"Food and paper cost $2.53","math":"10% of $2.53","profit_change":0.25},{"move":"Use kiosks to cut crew hours 5%","clue":"Crew costs $2.45 a burger","math":"5% of $2.45","profit_change":0.12},{"move":"Raise price 3%","clue":"Owner keeps 84% of an $8.17 sale","math":"84% of 3% of $8.17","profit_change":0.21}],"best":0,"owner":"the franchise owner","ask":2},{"n":5,"id":"A3","item":"A lower-bowl arena concert ticket","price":184.86,"cur":"CAD","place":"in Toronto, before tax","cat":"fun","psrc":"Worked example: a $142.20 face value at a Toronto arena plus fees of 30% of face value (fees run almost a third of face value, Marketplace 2026); before tax","purl":"https://www.marketplace.org/2026/05/15/why-does-ticketmaster-charge-such-high-fees/","wow":"The arena likely gets more of the fees than Ticketmaster.","slices":[{"who":"The artist","label":"plays the show","amt":96.7,"lo":80.0,"hi":110.0,"conf":"medium","logic":"After show costs, artists usually take about 85%; they pay their band and crew from it.","src":"Scripps News (citing Billboard)","url":"https://www.scrippsnews.com/entertainment/music/why-did-concert-tickets-get-so-expensive","tie":false},{"who":"The arena","label":"hosts the show","amt":33.42,"lo":25.0,"hi":40.0,"conf":"low","logic":"Venues keep the whole facility fee and share the service fee; this is the fees minus Ticketmaster.","src":"Marketplace (May 2026) on who keeps ticket fees","url":"https://www.marketplace.org/2026/05/15/why-does-ticketmaster-charge-such-high-fees/","tie":false},{"who":"Stagehands, ads & production","label":"put the show on","amt":28.44,"lo":18.0,"hi":40.0,"conf":"low","logic":"Our assumption: about a fifth of face value pays crew, ads, production and venue rent.","src":"Scripps News (face value covers marketing, production, venue rent)","url":"https://www.scrippsnews.com/entertainment/music/why-did-concert-tickets-get-so-expensive","tie":true},{"who":"The promoter","label":"books and sells it","amt":17.06,"lo":8.0,"hi":22.0,"conf":"medium","logic":"Promoters typically keep about 15% of what is left after show costs.","src":"Scripps News (citing Billboard)","url":"https://www.scrippsnews.com/entertainment/music/why-did-concert-tickets-get-so-expensive","tie":false},{"who":"Ticketmaster","label":"runs the checkout","amt":9.24,"lo":9.24,"hi":12.94,"conf":"medium","logic":"Ticketmaster says it keeps about 5-7% of the total ticket price; we use 5%.","src":"Marketplace (May 2026), Ticketmaster spokesperson","url":"https://www.marketplace.org/2026/05/15/why-does-ticketmaster-charge-such-high-fees/","tie":false}],"rest":0.0,"lever":[{"move":"Cut show costs 10%","clue":"Show costs $28.44; you get 15%","math":"15% of 10% of $28.44","profit_change":0.43},{"move":"Raise face value 10%","clue":"Face value $142.20; you get 15%","math":"15% of 10% of $142.20","profit_change":2.13},{"move":"Get 10% of the arena's fees","clue":"Arena's fee money: $33.42","math":"10% of $33.42","profit_change":3.34}],"best":2,"owner":"the promoter","ask":0},{"n":6,"id":"C2","item":"A matcha latte at a Toronto cafe","price":7.0,"cur":"CAD","place":"in Toronto, before tax","cat":"drink","psrc":"A classic matcha latte is $7 before tax at a Toronto matcha cafe (blogTO cafe listing, 2026)","purl":"https://www.blogto.com/cafes/matcha-haus/","wow":"The cafe owner keeps about 18 cents of your $7.","slices":[{"who":"The barista","label":"whisks and pours it","amt":2.8,"lo":2.1,"hi":3.15,"conf":"medium","logic":"Coffee-shop labour runs 30% to 45% of sales; whisking matcha is hands-on work. We use 40%.","src":"Toast, boba and coffee shop cost benchmarks","url":"https://pos.toasttab.com/blog/on-the-line/how-much-do-boba-shops-make","tie":false},{"who":"Japan's tea farms & importer","label":"grows the matcha","amt":1.0,"lo":0.45,"hi":1.4,"conf":"low","logic":"About 3 grams per latte; 2026 tencha auction prices rose 1.8 to 2.3 times.","src":"Barista Magazine, 2026 tencha auctions and cafe costs","url":"https://www.baristamagazine.com/what-the-2026-tencha-auctions-mean-for-cafes/","tie":false},{"who":"The milk supplier","label":"dairy or oat milk","amt":0.6,"lo":0.4,"hi":0.95,"conf":"low","logic":"About 300 ml of milk; U.S. data puts whole milk near 27 cents a cup; oat costs more.","src":"Barista Magazine (milk cost per 8 oz, citing U.S. BLS)","url":"https://www.baristamagazine.com/what-the-2026-tencha-auctions-mean-for-cafes/","tie":false},{"who":"The landlord","label":"rents the cafe","amt":0.59,"lo":0.45,"hi":1.0,"conf":"medium","logic":"Canadian restaurants and cafes pay 8.4% of sales in rent; downtown runs higher.","src":"Industry Canada, NAICS 72251 financial performance 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/rev/72251","tie":true},{"who":"The cafe owner","label":"takes the risk","amt":0.18,"lo":0.0,"hi":0.6,"conf":"medium","logic":"Canadian restaurants and cafes averaged a 2.5% net profit in 2024.","src":"Industry Canada, NAICS 72251 financial performance 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/rev/72251","tie":false}],"rest":1.83,"lever":[{"move":"Switch to a matcha that costs 50% less","clue":"Matcha costs $1.00 a drink","math":"50% of $1.00","profit_change":0.5},{"move":"Cut rent 10%","clue":"Rent costs $0.59 a drink","math":"10% of $0.59","profit_change":0.06},{"move":"Raise price 5%","clue":"Price: $7.00","math":"5% of $7.00","profit_change":0.35}],"best":0,"owner":"the cafe owner","ask":0},{"n":7,"id":"A4","item":"A pair of Air Jordan 1 Retro High OG","price":235.0,"cur":"CAD","place":"in Canada, before tax","cat":"fashion","psrc":"Regular price $235 before tax at a big sneaker chain (JD Sports Canada), the same as Nike.ca's list price; we follow a pair sold through a store","purl":"https://www.jdsports.ca/products/air-jordan-1-high-og-sail-university-red","wow":"Michael Jordan reportedly gets about $6 a pair.","slices":[{"who":"The sneaker store","label":"sells them to you","amt":117.5,"lo":100.0,"hi":125.0,"conf":"medium","logic":"Stores buy at about half of retail; that half pays rent, staff and profit.","src":"Solereview cost breakdown","url":"https://www.solereview.com/?p=6514","tie":false},{"who":"Nike","label":"designs and markets it","amt":59.92,"lo":45.0,"hi":70.0,"conf":"low","logic":"Nike's wholesale price minus landed cost and Jordan's royalty; pays design, ads, staff, profit.","src":"Solereview cost breakdown (estimate from public data)","url":"https://www.solereview.com/?p=6514","tie":false},{"who":"The factory in Asia","label":"makes the shoe","amt":42.3,"lo":35.0,"hi":55.0,"conf":"medium","logic":"A factory price near 18% of retail, as estimated for a typical sneaker.","src":"Solereview cost breakdown (estimate from public data)","url":"https://www.solereview.com/?p=6514","tie":false},{"who":"Shipping lines & customs","label":"ship and clear it","amt":9.4,"lo":4.7,"hi":11.75,"conf":"low","logic":"Freight, insurance and duty add about 4% of retail on top of the factory price.","src":"Solereview cost breakdown (estimate from public data)","url":"https://www.solereview.com/?p=6514","tie":false},{"who":"Michael Jordan","label":"lends his name","amt":5.88,"lo":4.5,"hi":7.0,"conf":"low","logic":"Jordan reportedly gets 5% of Jordan Brand sales, which Nike books at wholesale.","src":"Front Office Sports","url":"https://frontofficesports.com/jordan-more-than-doubled-his-nba-career-earnings-in-2022-from-nike-deal","tie":true}],"rest":0.0,"lever":[{"move":"Raise wholesale price 5%","clue":"Nike keeps 95% of $117.50 wholesale","math":"95% of 5% of $117.50","profit_change":5.58},{"move":"Cut factory cost 10%","clue":"Factory charges $42.30 a pair","math":"10% of $42.30","profit_change":4.23},{"move":"Cut Jordan's royalty from 5% to 3%","clue":"Wholesale price: $117.50","math":"2% of $117.50","profit_change":2.35}],"best":0,"owner":"Nike's CEO","ask":0},{"n":8,"id":"E1","item":"An iPhone 18 Pro (256GB)","price":1749.0,"cur":"CAD","place":"in Canada, before tax","cat":"tech","psrc":"Apple's Canadian launch price for the 256GB iPhone 18 Pro, before tax (iPhone in Canada, Sept 2026)","purl":"https://www.iphoneincanada.ca/2026/09/09/iphone-18-pro-canadian-pricing-starts-at-1749-available-september-18/","wow":"By our estimate, the memory chips cost more than Apple's profit.","slices":[{"who":"Chip, screen & camera makers","label":"the other parts","amt":759.97,"lo":700.0,"hi":830.0,"conf":"medium","logic":"TechInsights put non-memory parts and assembly near US$530 on the 17 Pro; same assumed here.","src":"WSJ (June 2026), citing TechInsights cost estimates","url":"https://www.tovima.com/wsj/we-did-the-math-on-why-the-iphone-18-pro-could-cost-1299/","tie":false},{"who":"Samsung, SK Hynix & Micron","label":"the memory chips","amt":354.17,"lo":281.0,"hi":395.0,"conf":"medium","logic":"12GB of DRAM (~US$165) and 256GB of storage (~US$82) at launch prices, converted at 1.43.","src":"TechInsights (Sept 2026) mobile memory prices","url":"https://www.techinsights.com/blog/iphone-18-memory-costs-dram-nand-prices","tie":false},{"who":"Apple","label":"keeps the profit","amt":297.57,"lo":220.0,"hi":370.0,"conf":"low","logic":"What's left after parts, Apple's own costs and 17% income tax; estimate from public data.","src":"Apple FY2026 financial statements (estimate from public data)","url":"https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf","tie":true},{"who":"Apple's engineers","label":"design the phone","amt":167.9,"lo":150.0,"hi":190.0,"conf":"medium","logic":"Apple spent 9.6% of its FY2026 sales on research and development.","src":"Apple FY2026 Q4 consolidated financial statements","url":"https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf","tie":false},{"who":"Governments (income tax)","label":"Apple's income tax","amt":60.95,"lo":45.0,"hi":75.0,"conf":"medium","logic":"Apple paid 17% of its pre-tax profit in income tax in FY2026.","src":"Apple FY2026 Q4 consolidated financial statements","url":"https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf","tie":false}],"rest":108.44,"lever":[{"move":"Raise price 3%","clue":"Price $1,749, then 17% income tax","math":"83% of 3% of $1,749","profit_change":43.55},{"move":"Cut other parts cost 10%","clue":"Other parts $760, then 17% income tax","math":"83% of 10% of $760","profit_change":63.08},{"move":"Buy memory 20% cheaper","clue":"Memory $354, then 17% income tax","math":"83% of 20% of $354","profit_change":58.76}],"best":1,"owner":"Apple's CEO","ask":1},{"n":9,"id":"B2","item":"A DoorDash order with fees, before tax","price":22.12,"cur":"CAD","place":"in Toronto, before tax","cat":"food","psrc":"Estimate: $16.64 of food + $2.99 delivery fee + $2.49 service fee = $22.12 at a typical Toronto checkout, before tax; commission from DoorDash Canada","purl":"https://merchants.doordash.com/en-ca/products","wow":"Only about half of what you pay stays with the restaurant.","slices":[{"who":"The restaurant","label":"cooks your food","amt":11.08,"lo":9.39,"hi":12.23,"conf":"medium","logic":"Gets the $16.64 food price minus DoorDash's 25% (Plus plan) and rent. Pays cooks and ingredients.","src":"DoorDash Canada partnership plans (Basic 20%, Plus 25%, Premier 29%)","url":"https://merchants.doordash.com/en-ca/products","tie":false},{"who":"The courier","label":"brings it over","amt":5.98,"lo":4.5,"hi":8.0,"conf":"medium","logic":"Ontario guarantees minimum wage for active time; about 20 minutes at $17.95/hr. Tips would add more.","src":"DoorDash Dasher Guidelines for Ontario","url":"https://help.doordash.com/en-ca/dashers/article/dasher-guidelines-for-ontario","tie":false},{"who":"DoorDash","label":"runs the app","amt":3.16,"lo":1.5,"hi":6.0,"conf":"low","logic":"Collects $4.16 commission plus $5.48 in your fees, then pays the courier and card fees.","src":"DoorDash Canada partnership plans","url":"https://merchants.doordash.com/en-ca/products","tie":false},{"who":"The restaurant's landlord","label":"rents the kitchen","amt":1.4,"lo":1.08,"hi":2.26,"conf":"medium","logic":"Restaurant rent averages 8.4% of sales; applied to the $16.64 food price.","src":"Statistics Canada via Industry Canada, restaurants NAICS 72251, 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","tie":false},{"who":"Visa, Mastercard & the banks","label":"card swipe fees","amt":0.5,"lo":0.38,"hi":0.75,"conf":"medium","logic":"Card fees run about 2% of the full charge; DoorDash pays them from its cut.","src":"Department of Finance Canada, credit card fee agreement","url":"https://www.canada.ca/en/department-finance/news/2024/10/government-reduces-credit-card-fees-by-27-per-cent-for-small-business-owners.html","tie":false}],"rest":0.0,"lever":[{"move":"Raise menu prices on the app 5%","clue":"Restaurant gets 75% of $16.64 food","math":"75% of 5% of $16.64","profit_change":0.62},{"move":"Pay DoorDash 20% instead of 25%","clue":"Food price on the app: $16.64","math":"5% of $16.64","profit_change":0.83},{"move":"Cut ingredient costs 10%","clue":"Ingredients cost $5.32 an order","math":"10% of $5.32","profit_change":0.53}],"best":1,"owner":"the restaurant owner","ask":1},{"n":10,"id":"A2","item":"A month of Spotify Premium Individual","price":13.99,"cur":"CAD","place":"in Ontario, before tax","cat":"music","psrc":"Spotify Canada lists Premium Individual at $13.99 a month before tax (raised from $12.69 in May 2026, MobileSyrup)","purl":"https://mobilesyrup.com/2026/05/12/spotify-canada-price-increase/","wow":"Record labels get over half of your Spotify bill.","slices":[{"who":"The record label","label":"owns the recordings","amt":7.27,"lo":6.7,"hi":8.4,"conf":"medium","logic":"Labels get about 52% of the bill before tax; they pay artists roughly a fifth of that.","src":"Rolling Stone (label deal terms)","url":"https://www.rollingstone.com/music/music-features/streaming-platforms-keeping-more-money-from-artists-than-ever-817925/","tie":false},{"who":"Spotify","label":"runs the app","amt":3.74,"lo":3.4,"hi":4.2,"conf":"medium","logic":"Keeps 34.8% of Premium revenue after music and delivery, then pays its engineers.","src":"Spotify Q4 2025 shareholder deck","url":"https://s29.q4cdn.com/175625835/files/doc_financials/2025/q4/Q4-2025-Shareholder-Deck-FINAL.pdf","tie":false},{"who":"Songwriters & publishers","label":"wrote the songs","amt":1.4,"lo":0.95,"hi":2.1,"conf":"low","logic":"Canadian tariffs pay songwriters less than the US's ~15%; about 10% here.","src":"Canadian Heritage streaming study","url":"https://www.canada.ca/en/canadian-heritage/services/copyright-policy-publications/economic-impacts-music-streaming.html","tie":false},{"who":"Spotify's engineers","label":"build the app","amt":1.13,"lo":0.95,"hi":1.3,"conf":"medium","logic":"Research and development took 8.1% of Spotify's 2025 revenue.","src":"Spotify Q4 2025 shareholder deck (FY2025 R&D EUR 1,393M of 17,186M)","url":"https://s29.q4cdn.com/175625835/files/doc_financials/2025/q4/Q4-2025-Shareholder-Deck-FINAL.pdf","tie":true},{"who":"Visa, Mastercard & the banks","label":"card swipe fees","amt":0.28,"lo":0.21,"hi":0.35,"conf":"medium","logic":"Card fees run about 2% of the charge once the processor's cut is added.","src":"Department of Finance Canada, credit card fee agreement","url":"https://www.canada.ca/en/department-finance/news/2024/10/government-reduces-credit-card-fees-by-27-per-cent-for-small-business-owners.html","tie":false}],"rest":0.17,"lever":[{"move":"Pay labels 10% less","clue":"Labels get $7.27 a month","math":"10% of $7.27","profit_change":0.73},{"move":"Raise price 5%","clue":"Spotify keeps 35% of a $13.99 bill","math":"35% of 5% of $13.99","profit_change":0.24},{"move":"Spend 10% less on engineers","clue":"Engineers cost $1.13 a month","math":"10% of $1.13","profit_change":0.11}],"best":0,"owner":"Spotify's CEO","ask":0},{"n":11,"id":"D4","item":"A set of LED strip lights on Amazon.ca","price":29.99,"cur":"CAD","place":"in Ontario, before tax","cat":"home","psrc":"Worked example: a typical $29.99 listing sold by an outside seller using Amazon's warehouses; before tax","purl":"https://sell.amazon.ca/pricing","wow":"Amazon keeps over three times what the seller does.","slices":[{"who":"Amazon","label":"fees and warehouse","amt":11.73,"lo":11.0,"hi":12.5,"conf":"medium","logic":"15% sales fee ($4.50) plus $7.23 to store, pack and ship a light parcel.","src":"Amazon.ca seller pricing (referral and FBA fees)","url":"https://sell.amazon.ca/pricing","tie":false},{"who":"The factory in China","label":"makes the lights","amt":7.5,"lo":5.0,"hi":10.0,"conf":"low","logic":"Sellers aim for landed cost near a third of price; we put $7.50 on the factory.","src":"Jungle Scout, Amazon pricing 'rule of three'","url":"https://www.junglescout.com/blog/amazon-pricing-strategies/","tie":false},{"who":"The seller","label":"keeps as profit","amt":4.5,"lo":0.0,"hi":7.5,"conf":"low","logic":"44% of small Amazon sellers report margins above 15%; we use 15%.","src":"Jungle Scout, State of the Amazon Seller 2024","url":"https://www.junglescout.com/wp-content/uploads/2024/02/The-State-of-the-Amazon-Seller-2024-Jungle-Scout.pdf","tie":false},{"who":"Amazon Ads","label":"sponsored listings","amt":3.0,"lo":1.5,"hi":4.5,"conf":"low","logic":"Private-label sellers often spend over 10% of sales on Amazon ads; we use 10%.","src":"Marketplace Pulse (Feb 2023), from seller P&Ls; estimate from public data","url":"https://www.marketplacepulse.com/articles/amazon-takes-a-50-cut-of-sellers-revenue","tie":false},{"who":"Freight & customs","label":"ship and clear it","amt":2.5,"lo":1.5,"hi":3.5,"conf":"low","logic":"Landed cost runs about a third of price; minus the factory leaves about $2.50.","src":"Jungle Scout, Amazon pricing 'rule of three'","url":"https://www.junglescout.com/blog/amazon-pricing-strategies/","tie":true}],"rest":0.76,"lever":[{"move":"Raise price 5%","clue":"Seller keeps 75% of a $29.99 sale","math":"75% of 5% of $29.99","profit_change":1.12},{"move":"Cut ad spend 50%","clue":"Ads cost $3.00 a sale","math":"50% of $3.00","profit_change":1.5},{"move":"Get the factory 10% cheaper","clue":"Factory charges $7.50 a set","math":"10% of $7.50","profit_change":0.75}],"best":1,"owner":"the seller","ask":0},{"n":12,"id":"B5","item":"Air Canada flight, Toronto to Vancouver","price":171.68,"cur":"CAD","place":"in Canada, before tax","cat":"transport","psrc":"Air Canada's Toronto-Vancouver page lists one-way economy from $194 all-in (Jan-Feb 2027); that is $171.68 before tax: $122.22 fare, $40 Pearson fee, $9.46 security charge","purl":"https://www.aircanada.com/en-ca//flights-from-toronto-to-vancouver","wow":"Pearson's fee costs you more than the jet fuel does.","slices":[{"who":"Air Canada","label":"flies the plane","amt":69.03,"lo":60.0,"hi":76.0,"conf":"medium","logic":"Fare minus fuel and wages pays planes, upkeep, landing fees; just 4.1% operating profit in 2025.","src":"Air Canada Q4 and full-year 2025 results","url":"https://content.presspage.com/uploads/3167/1f3a4e4a-a733-486f-aef4-e0a72f832b6e/q42025aircanadanewsrelease-english.pdf","tie":false},{"who":"Toronto Pearson","label":"runs the airport","amt":40.0,"lo":40.0,"hi":40.0,"conf":"high","logic":"Pearson's airport improvement fee is $40 per departing passenger, listed in its fees.","src":"Toronto Pearson: airport fees","url":"https://www.torontopearson.com/en/corporate/who-we-are/fees","tie":false},{"who":"Air Canada's pilots, crew & staff","label":"fly and serve you","amt":27.34,"lo":24.0,"hi":31.0,"conf":"medium","logic":"Wages and benefits were 22.4% of Air Canada's 2025 revenue ($5.0B of $22.4B), applied to its fare.","src":"Air Canada 2025 annual report (MD&A operating expenses)","url":"https://content.presspage.com/uploads/3167/5101b9bd-8766-4720-9034-db9245b8c26c/2025_ar_en_final.pdf","tie":false},{"who":"Jet fuel suppliers","label":"fuel the jet","amt":25.85,"lo":20.0,"hi":32.0,"conf":"medium","logic":"Fuel was 21.1% of Air Canada's 2025 revenue ($4.73B of $22.37B), applied to its fare.","src":"Air Canada Q4 and full-year 2025 results","url":"https://content.presspage.com/uploads/3167/1f3a4e4a-a733-486f-aef4-e0a72f832b6e/q42025aircanadanewsrelease-english.pdf","tie":true},{"who":"Airport security (CATSA)","label":"screens your bags","amt":9.46,"lo":9.46,"hi":9.46,"conf":"high","logic":"Air Travellers Security Charge, $9.46 one-way, funds airport screening.","src":"CRA: Air Travellers Security Charge rates","url":"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/atscrates/air-travellers-security-charge-atsc-rates.html","tie":false}],"rest":0.0,"lever":[{"move":"Cut crew, plane and landing costs 5%","clue":"Crew, planes, landing: $91.36 a seat","math":"5% of $91.36","profit_change":4.57},{"move":"Raise fares 3%","clue":"Base fare: $122.22 a seat","math":"3% of $122.22","profit_change":3.67},{"move":"Fly newer jets that burn 20% less fuel","clue":"Fuel costs $25.85 a seat","math":"20% of $25.85","profit_change":5.17}],"best":2,"owner":"Air Canada's CEO","ask":3},{"n":13,"id":"D5","item":"A palm-sized tattoo (2 hours, before tip)","price":320.0,"cur":"CAD","place":"in Toronto, before tax","cat":"fashion","psrc":"Worked example: 2 hours at $160 an hour, a large GTA tattoo chain's posted starting rate (2022 post, likely low for 2026); before tax","purl":"https://www.chronicinktattoo.com/blog/common-tattoo-questions-vancouver-toronto/","wow":"Your tattoo artist likely takes home about half the price.","slices":[{"who":"The tattoo artist","label":"does the tattoo","amt":170.0,"lo":138.0,"hi":202.0,"conf":"medium","logic":"Shops keep 30-50%; at a 60/40 split the artist gets $192, minus supplies.","src":"Tommy's Supplies tattoo pricing guide (2026)","url":"https://www.tommyssupplies.com/blogs/news/the-complete-guide-to-tattoo-pricing-how-much-does-a-tattoo-cost-in-2026","tie":false},{"who":"The shop owner","label":"front desk, bills, profit","amt":87.36,"lo":55.0,"hi":115.0,"conf":"low","logic":"The shop's 40% cut, minus rent and card fees; pays booking staff, bills and the owner.","src":"Tommy's Supplies tattoo pricing guide (2026)","url":"https://www.tommyssupplies.com/blogs/news/the-complete-guide-to-tattoo-pricing-how-much-does-a-tattoo-cost-in-2026","tie":false},{"who":"The landlord","label":"rents the studio","amt":34.24,"lo":25.6,"hi":41.6,"conf":"medium","logic":"Personal care shops, tattoo parlours included, pay about 10.7% of revenue in rent.","src":"Industry Canada, NAICS 81219 financial performance 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/rev/81219","tie":false},{"who":"The ink & needle suppliers","label":"sell the supplies","amt":22.0,"lo":10.0,"hi":40.0,"conf":"low","logic":"Needles, ink, gloves and covers for one session; artists often pay this from their share.","src":"StyleSeat: how tattoo artists get paid","url":"https://www.styleseat.com/blog/how-tattoo-artists-get-paid/","tie":true},{"who":"Visa, Mastercard & the banks","label":"card swipe fees","amt":6.4,"lo":4.8,"hi":8.0,"conf":"medium","logic":"Card fees run about 2% of the sale once the processor's cut is added.","src":"Department of Finance Canada, credit card fee agreement","url":"https://www.canada.ca/en/department-finance/news/2024/10/government-reduces-credit-card-fees-by-27-per-cent-for-small-business-owners.html","tie":false}],"rest":0.0,"lever":[{"move":"Raise the hourly rate 5%","clue":"Shop keeps 38% of a $320 tattoo","math":"38% of 5% of $320","profit_change":6.08},{"move":"Move to a spot with 20% cheaper rent","clue":"Rent: $34.24 a tattoo","math":"20% of $34.24","profit_change":6.85},{"move":"Cut card fees 50%","clue":"Card fees: $6.40 a tattoo","math":"50% of $6.40","profit_change":3.2}],"best":1,"owner":"the shop owner","ask":2},{"n":14,"id":"B4","item":"A general movie ticket at Cineplex","price":16.0,"cur":"CAD","place":"in Toronto, before tax","cat":"fun","psrc":"A general ticket at a Toronto-area Cineplex is $16 (blogTO and MobileSyrup on Cineplex's price increase); treated as the price before tax","purl":"https://www.blogto.com/film/2024/12/cineplex-increases-movie-ticket-prices-canada/","wow":"The studio gets more than Cineplex, its staff and landlord combined.","slices":[{"who":"The movie studio","label":"made the film","amt":8.77,"lo":7.4,"hi":9.6,"conf":"medium","logic":"Cineplex paid studios 54.8% of 2025 box office. Opening weeks run higher.","src":"Cineplex 2025 Annual Report (film cost 54.8% of box office)","url":"https://mediafiles.cineplex.com/investor-relations/reports/2025%20Annual%20Report.pdf","tie":false},{"who":"The landlord","label":"owns the building","amt":3.02,"lo":2.4,"hi":3.6,"conf":"medium","logic":"$220.7M rent and occupancy over 42.2M visits; ticket's share of per-visit spending.","src":"Cineplex 2025 Annual Report (theatre occupancy incl. cash rent)","url":"https://mediafiles.cineplex.com/investor-relations/reports/2025%20Annual%20Report.pdf","tie":false},{"who":"The theatre staff","label":"run the theatre","amt":2.25,"lo":1.8,"hi":2.7,"conf":"medium","logic":"$164.1M theatre payroll over 42.2M visits; ticket's share of per-visit spending.","src":"Cineplex 2025 Annual Report (theatre payroll)","url":"https://mediafiles.cineplex.com/investor-relations/reports/2025%20Annual%20Report.pdf","tie":false},{"who":"Cineplex","label":"runs the chain","amt":1.61,"lo":0.8,"hi":2.4,"conf":"low","logic":"What's left of the ticket for HQ, ads, bills and profit; Cineplex lost money in 2025.","src":"Cineplex 2025 results (net loss $36.9M); estimate from public data","url":"https://mediafiles.cineplex.com/investor-relations/earnings-calls/Q4%202025%20Press%20Release.pdf","tie":false},{"who":"Scene+ (rewards)","label":"gives you points","amt":0.35,"lo":0.2,"hi":0.5,"conf":"low","logic":"$25.4M of Scene+ points issued in 2025, spread across visits.","src":"Cineplex 2025 Annual Report (Scene+ point issuance)","url":"https://mediafiles.cineplex.com/investor-relations/reports/2025%20Annual%20Report.pdf","tie":false}],"rest":0.0,"lever":[{"move":"Raise ticket price 5%","clue":"Cineplex keeps 45% of a $16.00 ticket","math":"45% of 5% of $16.00","profit_change":0.36},{"move":"Cut rent 10%","clue":"Rent costs $3.02 a ticket","math":"10% of $3.02","profit_change":0.3},{"move":"Pay studios 52%, not 55%","clue":"Ticket price: $16.00","math":"3% of $16.00","profit_change":0.48}],"best":2,"owner":"Cineplex's CEO","ask":1},{"n":15,"id":"B3","item":"A new print textbook at a campus store","price":159.0,"cur":"CAD","place":"in Ontario, before tax","cat":"school","psrc":"$159.00 shelf price for an intro psychology textbook at a Toronto campus store, before tax","purl":"https://campusstore.torontomu.ca/manufacturer/pearson-education-canada?pagenum=1","wow":"The campus store gets more than the person who wrote it.","slices":[{"who":"The publisher","label":"makes the book","amt":107.01,"lo":95.0,"hi":115.0,"conf":"medium","logic":"Publishers get about 80% of the shelf price; we take out the author's royalty and freight.","src":"McMaster University Campus Store: why textbooks cost so much","url":"https://campusstore.mcmaster.ca/textbooks/cost-of-books","tie":false},{"who":"The campus store","label":"sells it to you","amt":23.85,"lo":20.0,"hi":28.0,"conf":"medium","logic":"About 15% of the shelf price runs the store, at one Ontario campus store.","src":"McMaster University Campus Store: why textbooks cost so much","url":"https://campusstore.mcmaster.ca/textbooks/cost-of-books","tie":false},{"who":"The author","label":"writes the book","amt":18.6,"lo":12.0,"hi":24.0,"conf":"medium","logic":"Royalties average about 11.7 cents per dollar of sticker price (U.S. college-store data, 2006).","src":"NACS 'Why do my textbooks cost so much?' (via Delta College store)","url":"https://websites.delta.edu/bookstore/PdfFiles/WhyTextbooks.pdf","tie":true},{"who":"Student services & scholarships","label":"funds campus programs","amt":7.95,"lo":0.0,"hi":9.0,"conf":"medium","logic":"About 5% goes to student services and scholarships at that campus store.","src":"McMaster University Campus Store: why textbooks cost so much","url":"https://campusstore.mcmaster.ca/textbooks/cost-of-books","tie":false},{"who":"The freight company","label":"ships the books","amt":1.59,"lo":1.0,"hi":3.0,"conf":"medium","logic":"About 1 cent per dollar to truck books to the store.","src":"NACS 'Where the new textbook dollar goes' (via Delta College store)","url":"https://websites.delta.edu/bookstore/PdfFiles/WhyTextbooks.pdf","tie":false}],"rest":0.0,"lever":[{"move":"Raise list price 3%","clue":"Publisher keeps 68.3% of each $159 sale","math":"68.3% of 3% of $159","profit_change":3.26},{"move":"Pay the author 10%, not 11.7%","clue":"Shelf price: $159.00","math":"1.7% of $159","profit_change":2.7},{"move":"Give the store 17%, not 20%","clue":"Shelf price: $159.00","math":"3% of $159","profit_change":4.77}],"best":2,"owner":"the publisher","ask":0},{"n":16,"id":"F1","item":"A bottle of Ontario wine at the LCBO","price":12.41,"cur":"CAD","place":"in Ontario, before tax","cat":"drink","psrc":"The LCBO's own example for a 750 mL Ontario wine (CBC News, July 2024): $12.21 plus the 20-cent bottle deposit, before tax","purl":"https://www.cbc.ca/1.7260107","wow":"The LCBO keeps more than the winery that made it.","slices":[{"who":"The winery & trucker","label":"makes, ships the wine","amt":5.71,"lo":5.71,"hi":5.71,"conf":"high","logic":"The LCBO's own example: it pays $5.71 for this Ontario bottle, freight included.","src":"CBC News: how the LCBO makes money (July 2024), LCBO's own example","url":"https://www.cbc.ca/1.7260107","tie":false},{"who":"Queen's Park (LCBO profit)","label":"LCBO's profit to Ontario","amt":4.04,"lo":3.41,"hi":4.75,"conf":"medium","logic":"LCBO markup and levies ($5.97) minus store costs; all LCBO profit goes to Ontario.","src":"CBC News: how the LCBO makes money (July 2024), LCBO's own example","url":"https://www.cbc.ca/1.7260107","tie":false},{"who":"The LCBO's stores & staff","label":"runs the stores","amt":1.93,"lo":1.22,"hi":2.56,"conf":"medium","logic":"LCBO costs besides products ran about 16% of revenue in 2023; applied to the $12.21 bottle.","src":"CBC News: how the LCBO makes money (July 2024), LCBO's own example","url":"https://www.cbc.ca/1.7260107","tie":false},{"who":"Ottawa (excise duty)","label":"federal wine tax","amt":0.53,"lo":0.53,"hi":0.53,"conf":"high","logic":"Federal excise duty on this bottle, per the LCBO's breakdown; paid before it hits the shelf.","src":"CBC News: how the LCBO makes money (July 2024), LCBO's own example","url":"https://www.cbc.ca/1.7260107","tie":false},{"who":"The Beer Store (your deposit)","label":"holds your bottle deposit","amt":0.2,"lo":0.2,"hi":0.2,"conf":"high","logic":"20 cents on bottles over 630 mL; the Beer Store pays it all back when you return it.","src":"The Beer Store: Ontario Deposit Return Program","url":"https://thebeerstore.ca/about-us/environmental-leadership/bag-it-back-odrp","tie":true}],"rest":0.0,"lever":[{"move":"Pay wineries 5% less","clue":"Winery gets $5.71 a bottle","math":"5% of $5.71","profit_change":0.29},{"move":"Raise the markup 10%","clue":"LCBO markup: $4.46 a bottle","math":"10% of $4.46","profit_change":0.45},{"move":"Cut store costs 10%","clue":"Stores & staff: $1.93 a bottle","math":"10% of $1.93","profit_change":0.19}],"best":1,"owner":"the LCBO's CEO","ask":1},{"n":17,"id":"F2","item":"A $100 dinner plus a 15% tip, before tax","price":115.0,"cur":"CAD","place":"in Ontario, before tax","cat":"food","psrc":"Worked example: a $100 sit-down restaurant bill before tax, plus a 15% tip on that pre-tax amount; cost shares from Statistics Canada 2024 restaurant data","purl":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","wow":"On average, your tip is six times what the owner keeps.","slices":[{"who":"The food suppliers","label":"sell the ingredients","amt":36.5,"lo":32.9,"hi":39.2,"conf":"medium","logic":"Restaurants spend about 36.5% of sales on food and supplies; applied to the $100 bill.","src":"Statistics Canada via Industry Canada, restaurants NAICS 72251, 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","tie":false},{"who":"The cooks & servers","label":"wages before tips","amt":31.8,"lo":27.2,"hi":37.9,"conf":"medium","logic":"Wages and benefits run about 31.8% of sales; your tip comes on top.","src":"Statistics Canada via Industry Canada, restaurants NAICS 72251, 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","tie":true},{"who":"Your server (the tip)","label":"your tip on top","amt":15.0,"lo":10.0,"hi":20.0,"conf":"medium","logic":"A 15% tip on the $100 bill; 70% of Canadians tip 10% to 19% for average service.","src":"Research Co. poll on tipping in Canada (May 2025)","url":"https://researchco.ca/wp-content/uploads/2025/05/Release_Tipping_CAN_22May2025.pdf","tie":false},{"who":"The landlord","label":"rents the space","amt":8.4,"lo":6.5,"hi":13.6,"conf":"medium","logic":"Rent averages 8.4% of restaurant sales; the least profitable spots pay 13.6%.","src":"Statistics Canada via Industry Canada, restaurants NAICS 72251, 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","tie":false},{"who":"The restaurant owner","label":"keeps the profit","amt":2.5,"lo":0.0,"hi":4.3,"conf":"medium","logic":"Average net profit is 2.5% of sales; 42% of these businesses lost money in 2024.","src":"Statistics Canada via Industry Canada, restaurants NAICS 72251, 2024","url":"https://ised-isde.canada.ca/app/ixb/cis/performance/72251","tie":false}],"rest":20.8,"lever":[{"move":"Raise menu prices 2%","clue":"Bill before tip: $100.00","math":"2% of $100.00","profit_change":2.0},{"move":"Get the rent cut 15%","clue":"Rent: $8.40 a bill","math":"15% of $8.40","profit_change":1.26},{"move":"Waste less so food costs fall 10%","clue":"Food: $36.50 a bill","math":"10% of $36.50","profit_change":3.65}],"best":2,"owner":"the restaurant's owner","ask":0}]</script>
+<script>
+(()=>{
+/* config: set these at launch */
+const LAUNCH=[2026,11,25];      // go-live date: year, month (0-11), day
+const PREVIEW=true;             // true: every day playable from Play past days. false at launch: past days only
+const SITE_URL='https://meesam.ca/dollar-trail/';              // public address, added to the share text. At launch also check og:url and og:image in <head>
+
+const P=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const COLORS=['#121212','#4a4a45','#7a7a74','#a5a59f','#c9c9c3'];
+const RANKS=[['Analyst',0],['Associate',3],['Consultant',7],['Manager',14],['Principal',30],['Partner',60]];
+/* storage: localStorage, with an in-memory copy for any key the browser refuses to save (private modes, blocked storage, full quota) */
+const mem=Object.create(null);let storeOk=true,storeWarned=false;
+function warnStore(){if(storeWarned)return;storeWarned=true;toast('Progress won’t save in this browser',3200)}
+function storeFail(){storeOk=false;if(booted)warnStore()}
+const store={
+  get(k,d){if(k in mem){const v=mem[k];return v===undefined?d:JSON.parse(v)}try{const v=localStorage.getItem('dt:'+k);return v==null?d:JSON.parse(v)}catch(e){if(e&&e.name!=='SyntaxError')storeFail();return d}},
+  set(k,v){const s=JSON.stringify(v);try{localStorage.setItem('dt:'+k,s);delete mem[k]}catch(e){mem[k]=s;storeFail()}},
+  del(k){try{localStorage.removeItem('dt:'+k);delete mem[k]}catch(e){mem[k]=undefined;storeFail()}}};
+let booted=false;
+try{localStorage.setItem('dt:probe','1');localStorage.removeItem('dt:probe')}catch(e){storeOk=false}
+const mq=q=>!!(window.matchMedia&&window.matchMedia(q).matches);
+const now=()=>window.performance&&performance.now?performance.now():Date.now();
+const reduced=mq('(prefers-reduced-motion: reduce)');
+let fromArchive=false;
+
+/* sound: synthesized, no audio files */
+let ac=null,soundOn=store.get('sound',true);
+function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{ac=new A()}catch(e){return null}}if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
+function tone(f,t0,d,type,v,slide){const c=ctx();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function noise(t0,d,v,hp){const c=ctx();if(!c)return;const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='highpass';f.frequency.value=hp||1800;g.gain.value=v||.06;s.buffer=b;s.connect(f).connect(g).connect(c.destination);s.start(c.currentTime+t0)}
+const sfx={
+  tap(){noise(0,.016,.05,3200)},
+  key(){noise(0,.012,.04,2600);tone(900,0,.02,'sine',.02)},
+  swap(){noise(0,.06,.035,2200);tone(520,0,.07,'sine',.035,700)},
+  flip(i){tone(560+i*70,i*.15,.08,'sine',.035)},
+  hop(i){tone(560+i*70,0,.08,'sine',.035)},
+  lock(){tone(660,0,.12,'sine',.07);tone(990,.05,.16,'sine',.05)},
+  near(){tone(440,0,.1,'triangle',.05)},
+  miss(){tone(330,0,.12,'triangle',.05,247);noise(0,.03,.025,900)},
+  hot(){tone(740,0,.1,'sine',.07);tone(880,.06,.12,'sine',.05)},
+  warm(){tone(587,0,.12,'sine',.06)},
+  cold(){tone(392,0,.14,'triangle',.05,330)},
+  win(){tone(523,0,.12,'sine',.06);tone(784,.08,.18,'sine',.06);tone(1047,.16,.3,'sine',.05)},
+  ching(){noise(0,.04,.05,1500);tone(2350,.06,.6,'sine',.06);tone(3525,.06,.45,'sine',.03);tone(2350,.15,.5,'sine',.04)}
+};
+/* no sound until the player has touched the page once; vibration doesn't depend on the sound setting */
+let touched=false,lastTapClick=-1e9;
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{touched=true},{capture:true,passive:true}));
+/* a click made by a finger or mouse (not a key): used to ignore a fast second tap after Play */
+document.addEventListener('click',e=>{if(e.detail>0)lastTapClick=now()},{capture:true,passive:true});
+function play(n,a){if(!soundOn||!touched)return;try{sfx[n](a)}catch(e){}}
+function buzz(p){if(touched&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function drawSnd(){const b=$('sndRow');if(b){b.setAttribute('aria-pressed',String(soundOn));$('sndState').textContent=soundOn?'On':'Off'}
+  document.querySelectorAll('[data-snd]').forEach(x=>x.setAttribute('aria-pressed',String(soundOn)))}
+function toggleSnd(){soundOn=!soundOn;store.set('sound',soundOn);drawSnd();if(soundOn){ctx();play('tap')}}
+$('sndRow').onclick=toggleSnd;
+document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=toggleSnd);
+
+/* helpers */
+function money(v,cur,whole){const n=Number(v)||0;const s=(whole||Math.abs(n)>=1000)?Math.round(n).toLocaleString('en-CA'):n.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});return (cur==='USD'?'US$':'$')+s}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null}
+function launch(){return new Date(LAUNCH[0],LAUNCH[1],LAUNCH[2])}
+function dayNo(){const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-launch())/864e5)}
+function todayIdx(){return Math.max(0,Math.min(P.length-1,dayNo()))}
+function outOfDays(){return !PREVIEW&&dayNo()>=P.length}
+function dateFor(i,long){const d=launch();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA',long?{weekday:'long',month:'long',day:'numeric',year:'numeric'}:{month:'short',day:'numeric',year:'numeric'})}
+function rng(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||2400)}
+let trailSkip=null;
+let timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function show(v){timers.forEach(clearTimeout);timers=[];untrail();if(v!=='vRes')clearInterval(cdT);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',v==='vHome'?'#cfe6d4':'#ffffff');['vHome','vPlay','vRes'].forEach(x=>$(x).classList.toggle('on',x===v));document.documentElement.style.background=v==='vHome'?'var(--splash)':'#fff';window.scrollTo(0,0)}
+function no(p){return String(p.n)}
+function confOf(c){return ['high','medium','low'].includes(c)?c:'low'}
+function whoLower(w){return w.replace(/^The /,'the ')}
+const BANDS=[[95,'Brilliant'],[80,'Sharp'],[65,'Solid'],[50,'Not bad'],[0,'Got there']];
+function bandOf(s){return BANDS.findIndex(b=>s>=b[0])}
+function counts(r){return !!(r&&(r.daily||r.saved))}
+function results(){const res=store.get('res',{});return P.map((p,i)=>res[p.id]?{p,i,r:res[p.id],s:scoreOf(res[p.id])}:null).filter(Boolean)}
+function bestRun(){const res=store.get('res',{});let run=0,best=0;P.forEach(p=>{if(counts(res[p.id])){run++;best=Math.max(best,run)}else run=0});return best}
+const MAXSH=2;
+function shields(){const n=Number(store.get('shields',1));return Math.max(0,Math.min(MAXSH,isFinite(n)?Math.floor(n):1))}
+/* a daily puzzle started on its own day still counts as daily if it's finished by the end of the next day (no shield needed) */
+function graceOk(i){const d=dayNo();return d>=i&&d-i<=1}
+function startedOnTime(k){const pr=store.get('prog:'+P[k].id,null);return !!(pr&&typeof pr==='object'&&pr.daily)&&graceOk(k)}
+function canShield(k){const d=dayNo(),res=store.get('res',{});return k>=0&&k<P.length&&k<d&&d-k<=2&&!res[P[k].id]&&shields()>0&&!startedOnTime(k)}
+const TEASE={food:'something you eat',drink:'something you drink',tech:'something with a screen',fashion:'something you wear',music:'something you listen to',transport:'a way to get around',home:'something for home',school:'something for school',fun:'a night out'};
+function teaseFor(i){const q=P[i+1];return q&&TEASE[q.cat]?TEASE[q.cat]:''}
+function focusEl(id,scroll){const h=$(id);if(!h)return;try{h.focus({preventScroll:true})}catch(e){}if(scroll)try{window.scrollTo(0,0)}catch(e){}}
+
+/* state */
+let cur=null,S=null;
+function tieAcc(n,isTie){const acc=[...Array(n)].map((_,i)=>new Set([i]));for(let i=1;i<n;i++)if(isTie(i)){acc[i].add(i-1);acc[i-1].add(i)}return acc}
+function accepted(p){return tieAcc(p.slices.length,i=>!!p.slices[i].tie)}
+const pc=lv=>Number(lv&&lv.profit_change)||0;
+function leverRank(p){return p.lever.map((_,k)=>k).sort((a,b)=>pc(p.lever[b])-pc(p.lever[a])||a-b)}
+function leverAcc(p,R){return tieAcc(R.length,i=>{const a=p.lever[R[i-1]],b=p.lever[R[i]];return !!b.tie||Math.abs(pc(a)-pc(b))<.01})}
+function perms(a){if(a.length<=1)return[a.slice()];const o=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(r=>o.push([x,...r])));return o}
+function leverStart(p,acc){const all=perms([...Array(acc.length).keys()]);let c=all.filter(o=>o.every((x,pos)=>!acc[pos].has(x)));if(!c.length)c=all.filter(o=>!o.every((x,pos)=>acc[pos].has(x)));if(!c.length)c=all;const r=rng(5281*(p.n+7));return c[Math.floor(r()*c.length)%c.length].slice()}
+function isPerm(a,n){return Array.isArray(a)&&a.length===n&&a.map(Number).sort((x,y)=>x-y).every((x,k)=>x===k)}
+function freshAct3(){S.lorder=leverStart(cur,S.lacc);S.llock=S.lorder.map(()=>false);S.lnear=new Set();S.lchecks=0;S.lrows=[];S.lrev=false;S.ldirty=false}
+function save(){if(!S||!cur||S.done)return;
+  /* another tab may have finished this puzzle: never write progress for a finished one */
+  const fin=store.get('res',{})[cur.id];if(fin){S.done=true;const p=cur;toast('You finished this one in another tab');later(()=>renderResult(p,fin,false),900);return}
+  store.set('prog:'+cur.id,{v:6,order:S.order,lock:S.lock,checks:S.checks,rows:S.rows,near:[...S.near],dirty:S.dirty,guesses:S.guesses,glog:S.glog,lo:S.lo,hi:S.hi,hints:S.hints,act:S.act,lorder:S.lorder,llock:S.llock,lnear:[...S.lnear],lchecks:S.lchecks,lrows:S.lrows,lrev:S.lrev,ldirty:S.ldirty,a3:!!S.a3,daily:S.daily,saved:!!S.saved})}
+function startPuzzle(i,opt){
+  cur=P[i];const acc=accepted(cur),n=cur.slices.length,prog=store.get('prog:'+cur.id,null);
+  const base={i,acc,lrank:leverRank(cur),typed:'',busy:false,done:false,tip:false};base.lacc=leverAcc(cur,base.lrank);
+  if(prog&&typeof prog==='object'&&isPerm(prog.order,n)){
+    const v6=Number(prog.v)>=6,arr=(a,d)=>Array.isArray(a)?a:d;
+    S=Object.assign(base,{order:prog.order.map(Number),lock:arr(prog.lock,[]).length===n?prog.lock.map(Boolean):prog.order.map(()=>false),checks:Number(prog.checks)||0,rows:arr(prog.rows,[]),near:new Set(arr(prog.near,[])),dirty:prog.dirty!==false,act:[1,2,3].includes(prog.act)?prog.act:1,daily:!!prog.daily&&graceOk(i),saved:!!prog.saved,a3:prog.a3!==false});
+    if(v6&&S.act>=2){S.guesses=arr(prog.guesses,[]);S.glog=arr(prog.glog,[]);S.lo=isFinite(prog.lo)?Number(prog.lo):0;S.hi=isFinite(prog.hi)&&prog.hi!==null?Number(prog.hi):cur.price;S.hints=Number(prog.hints)||0}
+    else{if(S.act>=2)S.act=2;S.guesses=[];S.glog=[];S.lo=0;S.hi=cur.price;S.hints=0}
+    freshAct3();
+    if(v6&&S.act===3&&isPerm(prog.lorder,cur.lever.length)){S.lorder=prog.lorder.map(Number);S.llock=arr(prog.llock,[]).length===cur.lever.length?prog.llock.map(Boolean):S.lorder.map(()=>false);S.lnear=new Set(arr(prog.lnear,[]));S.lchecks=Number(prog.lchecks)||0;S.lrows=arr(prog.lrows,[]);S.lrev=!!prog.lrev;S.ldirty=prog.ldirty!==false}
+  }else{
+    const r=rng(9973*(cur.n+11));let o;do{o=[...Array(n).keys()];for(let k=o.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[o[k],o[j]]=[o[j],o[k]]}}while(o.some((si,pos)=>acc[pos].has(si)));
+    S=Object.assign(base,{order:o,lock:o.map(()=>false),checks:0,rows:[],near:new Set(),dirty:false,guesses:[],glog:[],lo:0,hi:cur.price,hints:0,act:1,daily:i===todayIdx()&&!fromArchive,saved:false});freshAct3()}
+  if(opt&&'saved' in opt)S.saved=!!opt.saved&&!S.daily;else S.saved=!!S.saved&&!S.daily&&dayNo()-i<=2&&dayNo()>i;
+  [B1,B3].forEach(B=>{B.sel=null;B.grab=null});boardGuard=now()-lastTapClick<300?now()+450:0;   // opened by a tap: a fast second tap mustn't land on the board
+  $('itemhead').innerHTML=`<div class="nm">${esc(cur.item)}</div><div class="pr">${money(cur.price,cur.cur)}</div>`;
+  $('note3').innerHTML='';
+  show('vPlay');
+  if(!storeOk)warnStore();
+  if(S.act===1)enterAct1();else if(S.act===2||!S.a3)enterAct2();else enterAct3();
+}
+function setActs(n){[...$('prog').children].forEach((x,k)=>x.classList.toggle('on',k<n));['act1','act2','act3'].forEach((a,k)=>$(a).hidden=k+1!==n)}
+
+/* boards: one sortable list for Act 1 and Act 3. Drag (pointer events), tap two to swap, keyboard */
+const GRIP='<svg class="grip" viewBox="0 0 16 20" aria-hidden="true"><circle cx="5" cy="4" r="1.7" fill="currentColor"/><circle cx="11" cy="4" r="1.7" fill="currentColor"/><circle cx="5" cy="10" r="1.7" fill="currentColor"/><circle cx="11" cy="10" r="1.7" fill="currentColor"/><circle cx="5" cy="16" r="1.7" fill="currentColor"/><circle cx="11" cy="16" r="1.7" fill="currentColor"/></svg>';
+const HAND='<svg class="coach-hand" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/><circle cx="13" cy="13" r="7" fill="currentColor" opacity=".55"/></svg>';
+let dragging=false,boardGuard=0;
+document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
+function measure(el){return el.getBoundingClientRect()}
+const pid=e=>e.pointerId==null?1:e.pointerId;
+const pageY=()=>window.scrollY||window.pageYOffset||0;
+const DRAG_PX=10,HOLD_MS=180,AFTER_DRAG_MS=250,DOUBLE_MS=350;
+/* the page only scrolls past the board with large text or small screens; then a swipe on a tile scrolls instead of dragging */
+function fitSoon(){try{requestAnimationFrame(fitBoards)}catch(e){}}
+window.addEventListener('resize',()=>{clearTimeout(fitSoon.t);fitSoon.t=setTimeout(fitBoards,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon).catch(()=>{});
+function fitBoards(){const de=document.documentElement,over=(de.scrollHeight||0)>(window.innerHeight||0)+24;[B1,B3].forEach(B=>B.L.classList.toggle('scrolly',over))}
+function makeBoard(o){
+  const B=Object.assign({sel:null,grab:null,orig:null,rendering:false},o);
+  B.tiles=()=>[...B.L.querySelectorAll('.tile')];
+  B.render=(focusPos,popPos)=>{
+    B.rendering=true;const L=B.L;L.innerHTML='';
+    B.order().forEach((x,pos)=>{const it=B.item(x),lk=B.locked(pos);
+      const li=document.createElement('li');li.className='slot';
+      const no=document.createElement('span');no.className='slotno';no.setAttribute('aria-hidden','true');no.textContent=pos+1;
+      const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.pos=pos;
+      let m='',mc='m',state='';
+      if(lk){b.classList.add('ok');m=B.okMark?B.okMark(x):'✓';state=', right spot, locked'}
+      else if(B.near(x)){b.classList.add('near');m='1 off';mc='m off';state=', one spot off'}
+      if(B.sel===pos){b.classList.add('sel');state+=', selected'}
+      if(B.grab===pos){b.classList.add('grab');b.setAttribute('aria-pressed','true');state+=', picked up'}
+      if(popPos===pos)b.classList.add('pop');
+      b.innerHTML=`<span class="txt"><span class="w">${esc(it.w)}</span>${it.l?`<span class="l">${esc(it.l)}</span>`:''}</span><span class="rt"><span class="${mc}" aria-hidden="true">${esc(m)}</span>${lk?'':GRIP}</span>`;
+      b.setAttribute('aria-label',`Spot ${pos+1}: ${it.w}${it.l?', '+it.l:''}${state}${lk&&B.okMark&&m!=='✓'?', '+m:''}`);
+      if(lk)b.setAttribute('aria-disabled','true');
+      li.appendChild(no);li.appendChild(b);L.appendChild(li)});
+    if(focusPos!=null){const t=B.tiles()[focusPos];if(t)try{t.focus({preventScroll:true})}catch(e){}}
+    B.rendering=false;
+  };
+  return B;
+}
+function sortable(B){
+  const L=B.L;let d=null,dragEnd=-1e9,pdPending=false,selAt=-1e9,selPtr=false,swallow=false,raf=0;
+  const unl=()=>B.order().map((_,p)=>p).filter(p=>!B.locked(p));
+  const say=t=>{if(B.live)B.live.textContent=t};
+  function move(from,to){const ord=B.order().slice(),U=unl(),u0=U.indexOf(from),u=U.indexOf(to);if(u0<0||u<0||u0===u)return false;
+    const seq=U.map(p=>ord[p]);seq.splice(u,0,seq.splice(u0,1)[0]);U.forEach((p,k)=>{if(ord[p]!==seq[k]){B.clearNear(seq[k]);ord[p]=seq[k]}});B.setOrder(ord);return true}
+  function swap(a,b){const ord=B.order().slice();[ord[a],ord[b]]=[ord[b],ord[a]];B.clearNear(ord[a]);B.clearNear(ord[b]);B.setOrder(ord)}
+  B.move=move;
+  /* tap two tiles to swap them. A quick second tap on the same tile (a double-tap) doesn't undo the first */
+  function tapAt(pos,viaPtr){if(B.locked(pos)||B.grab!=null)return;ctx();const t=now();
+    if(B.sel===null){B.sel=pos;selAt=t;selPtr=viaPtr;play('tap');buzz(6);B.render(pos,pos);if(B.onSel)B.onSel(true);return}
+    if(B.sel===pos){if(viaPtr&&selPtr&&t-selAt<DOUBLE_MS)return;B.sel=null;play('tap');B.render(pos);if(B.onSel)B.onSel(false);return}
+    const a=B.sel;B.sel=null;swap(a,pos);B.render(pos,pos);const ta=B.tiles()[a];if(ta)ta.classList.add('pop');B.onCommit(pos)}
+  function begin(){d.on=true;dragging=true;d.U=unl();d.u0=d.U.indexOf(d.p0);d.u=d.u0;d.c=d.rects.map(r=>r.top+r.height/2);
+    if(B.sel!=null){B.sel=null;d.tiles.forEach(x=>x.classList.remove('sel'));if(B.onSel)B.onSel(false)}
+    d.t.classList.add('drag','lift');ctx();play('tap');buzz(6);
+    const vh=window.innerHeight||0,hd=document.querySelector('.view.on .top'),ac=L.parentNode&&L.parentNode.querySelector('.actions');
+    d.zt=(hd?measure(hd).bottom:0)+44;const at=ac?measure(ac).top:vh;d.zb=(at>0&&at<vh?at:vh)-44;
+    if(!raf)raf=requestAnimationFrame(auto)}
+  function update(clientY){const U=d.U,c=d.c;let dy=(clientY+pageY())-(d.startY+d.sy);
+    dy=Math.max(c[U[0]]-c[d.p0],Math.min(c[U[U.length-1]]-c[d.p0],dy));
+    d.t.style.transform=`translateY(${dy}px)`;
+    const y=c[d.p0]+dy;let u=0;U.forEach((p,k)=>{if(k<d.u0){if(Math.max(c[p],c[U[k+1]-1])<y)u++}else if(k>d.u0&&Math.min(c[p],c[U[k-1]+1])<=y)u++});
+    U.forEach((p,k)=>{if(k===d.u0)return;const tl=d.tiles[p];let off=0;
+      if(u>d.u0&&k>d.u0&&k<=u)off=d.rects[U[k-1]].top-d.rects[p].top;
+      else if(u<d.u0&&k<d.u0&&k>=u)off=d.rects[U[k+1]].top-d.rects[p].top;
+      tl.classList.add('shift');tl.style.transform=off?`translateY(${off}px)`:''});
+    if(u!==d.u){d.u=u;play('hop',u)}}
+  /* while dragging near the top or bottom edge of the screen, scroll the page so far slots can be reached */
+  function auto(){raf=0;if(!d||!d.on)return;const de=document.documentElement;
+    if((de.scrollHeight||0)>(window.innerHeight||0)+4){const y=d.lastY,v=y<d.zt?-Math.min(18,(d.zt-y)*.35):y>d.zb?Math.min(18,(y-d.zb)*.35):0;
+      if(v){const s0=pageY();try{window.scrollBy(0,v)}catch(e){}if(pageY()!==s0)update(y)}}
+    raf=requestAnimationFrame(auto)}
+  function stopAuto(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  L.addEventListener('pointerdown',e=>{
+    if(now()<boardGuard){swallow=true;return}   // the second tap of a double-tap on Play lands here: ignore it
+    swallow=false;pdPending=true;if(B.coachOff)B.coachOff();
+    const t=e.target.closest&&e.target.closest('.tile');
+    if(!t||d||B.settling||!B.active()||(e.button|0)>0)return;const p0=+t.dataset.pos;if(B.locked(p0))return;
+    const tiles=B.tiles(),hold=L.classList.contains('scrolly')&&e.pointerType!=='mouse'&&!(e.target.closest&&e.target.closest('.rt'));
+    d={id:pid(e),t,p0,startY:e.clientY,sy:pageY(),lastY:e.clientY,maxDy:0,rects:tiles.map(measure),tiles,on:false,hold,timer:0,u:0,u0:0,U:null,c:null};
+    if(hold){const D=d;D.timer=setTimeout(()=>{if(d===D&&!D.on&&B.active())begin()},HOLD_MS)}
+    try{if(t.setPointerCapture)t.setPointerCapture(d.id)}catch(err){}
+  });
+  document.addEventListener('pointermove',e=>{if(!d||pid(e)!==d.id)return;const raw=e.clientY-d.startY;d.lastY=e.clientY;d.maxDy=Math.max(d.maxDy,Math.abs(raw));
+    if(!d.on){if(Math.abs(raw)<=DRAG_PX)return;
+      if(d.hold){clearTimeout(d.timer);d=null;return}   // moved before the hold: the page scrolls
+      begin()}
+    if(e.cancelable)e.preventDefault();
+    update(e.clientY);
+  },{passive:false});
+  document.addEventListener('pointerup',e=>{if(!d||pid(e)!==d.id)return;const D=d;d=null;clearTimeout(D.timer);stopAuto();if(!D.on)return;
+    dragging=false;dragEnd=now();
+    const to=D.U[D.u];
+    if(to===D.p0&&D.maxDy<D.rects[D.p0].height/2){   // a wobbly tap that never left its slot: treat it as a tap
+      D.tiles.forEach(x=>{x.classList.remove('drag','lift','shift','settle');x.style.transform=''});pdPending=false;tapAt(D.p0,true);return}
+    D.t.classList.remove('lift');D.t.classList.add('settle');D.t.style.transform=`translateY(${D.rects[to].top-D.rects[D.p0].top}px)`;store.set('hint:drag',true);
+    const fin=()=>{B.settling=false;if(!B.L.isConnected)return;if(move(D.p0,to)){B.render(to);B.onCommit(to)}else B.render()};
+    if(reduced)fin();else{B.settling=true;setTimeout(fin,120)}
+  });
+  const cancel=e=>{if(!d||pid(e)!==d.id)return;const D=d;d=null;clearTimeout(D.timer);stopAuto();dragging=false;D.tiles.forEach(x=>{x.classList.remove('drag','lift','shift','settle');x.style.transform=''})};
+  document.addEventListener('pointercancel',cancel);
+  L.addEventListener('lostpointercapture',cancel);
+  L.addEventListener('contextmenu',e=>e.preventDefault());
+  L.addEventListener('click',e=>{const viaPtr=pdPending;pdPending=false;if(swallow){swallow=false;return}
+    const t=e.target.closest&&e.target.closest('.tile');if(!t||now()-dragEnd<AFTER_DRAG_MS||B.settling||!B.active())return;
+    tapAt(+t.dataset.pos,viaPtr)});
+  L.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tile');if(!t||!B.active())return;if(B.coachOff)B.coachOff();
+    const pos=+t.dataset.pos,k=e.key;
+    if(k===' '||k==='Enter'||k==='Spacebar'){if(B.locked(pos))return;e.preventDefault();ctx();
+      if(B.grab===pos){B.grab=null;B.orig=null;B.render(pos);say(`Dropped in spot ${pos+1}`);play('tap');return}
+      B.sel=null;B.grab=pos;B.orig=B.snapshot();B.render(pos);say(`Picked up ${B.item(B.order()[pos]).w}, spot ${pos+1}. Use the arrow keys.`);play('tap');return}
+    if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();const dir=k==='ArrowUp'?-1:1;
+      if(B.grab===pos){const U=unl(),u=U.indexOf(pos)+dir;if(u<0||u>=U.length)return;const to=U[u];move(pos,to);B.grab=to;B.render(to);B.onCommit(to);say(`${B.item(B.order()[to]).w}, spot ${to+1}.`);return}
+      const nx=B.tiles()[pos+dir];if(nx)try{nx.focus()}catch(err){}return}
+    if(k==='Escape'&&B.grab!=null){e.preventDefault();e.stopPropagation();const item=B.order()[B.grab];B.restore(B.orig);B.grab=null;B.orig=null;const back=B.order().indexOf(item);B.render(back);B.onRestore();say(`Cancelled. ${B.item(item).w} is back in spot ${back+1}.`)}
+  });
+  L.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Spacebar')&&e.target.closest&&e.target.closest('.tile'))e.preventDefault()});
+  L.addEventListener('focusout',e=>{if(B.rendering||B.grab==null||(e.relatedTarget&&L.contains(e.relatedTarget)))return;B.grab=null;B.orig=null;B.render()});
+}
+function runCheck(B,acc,cb){
+  const ord=B.order(),st=ord.map((x,pos)=>acc[pos].has(x)?'ok':(Math.abs(x-pos)===1?'near':'miss'));
+  const tiles=B.tiles(),unl=tiles.map((_,p)=>!B.locked(p)),stepMs=reduced?0:150;let k=0;B.sel=null;B.grab=null;
+  tiles.forEach((t,pos)=>{t.classList.remove('sel','grab');if(!unl[pos])return;const delay=k*stepMs;k++;
+    setTimeout(()=>{t.classList.add('flip');play('flip',0);
+      setTimeout(()=>{const m=t.querySelector('.m'),g=t.querySelector('.grip');if(!m)return;
+        if(st[pos]==='ok'){t.classList.remove('near');t.classList.add('ok');m.className='m';m.textContent='✓';if(g)g.remove()}
+        else if(st[pos]==='near'){t.classList.add('near');m.className='m off';m.textContent='1 off'}
+        else{t.classList.remove('near');m.className='m';m.textContent=''}},reduced?0:250)},delay)});
+  later(()=>cb(st,unl),reduced?0:Math.max(0,k-1)*stepMs+520);
+  return{st,unl};
+}
+const sq3=x=>x==='ok'?'🟩':x==='near'?'🟨':'⬜';
+
+/* act 1: rank it */
+let coachT=null,coachArmed=false;
+function coachOff(){coachArmed=false;if(coachT){coachT.classList.remove('coach');const h=coachT.querySelector('.coach-hand');if(h)h.remove();coachT=null}}
+function coach(){coachOff();if(store.get('hint:drag',false)||reduced)return;coachArmed=true;
+  later(()=>{if(!coachArmed||!S||S.act!==1||S.busy)return;const ts=B1.tiles();let p=-1;for(let k=1;k<ts.length;k++)if(!S.lock[k]){p=k;break}if(p<0)return;
+    const t=ts[p];t.insertAdjacentHTML('beforeend',HAND);t.classList.add('coach');coachT=t;later(coachOff,3300)},600)}
+const B1=makeBoard({L:$('ladder'),live:$('live1'),order:()=>S.order,setOrder:a=>{S.order=a},locked:p=>!!S.lock[p],near:x=>S.near.has(x),clearNear:x=>S.near.delete(x),
+  item:x=>({w:cur.slices[x].who,l:cur.slices[x].label}),active:()=>!!S&&S.act===1&&!S.busy&&!S.done,
+  snapshot:()=>({o:S.order.slice(),n:[...S.near],d:S.dirty}),restore:s=>{S.order=s.o.slice();S.near=new Set(s.n);S.dirty=s.d},
+  onRestore:()=>{updCheck();sub1();save()},
+  onSel:on=>sub1(on?'Now tap where it goes.':null),coachOff,
+  onCommit:(pos,quiet)=>{S.dirty=true;S.tip=false;updCheck();if(!quiet){play('swap');buzz(10)}sub1();save()}});
+sortable(B1);
+function sub1(txt){const e=$('sub1'),first=!store.get('hint:drag',false);
+  e.textContent=txt||(S&&S.tip?'Green is locked. Amber is one spot off.':first&&reduced?'Drag the tiles up or down. Most money on top.':'Drag to put them in order.');
+  e.classList.toggle('b',first||reduced)}
+function enterAct1(){setActs(1);$('ask1').textContent=`Who gets the most of your ${money(cur.price,cur.cur)}?`;S.tip=false;B1.render();sub1();updCheck();coach();fitSoon()}
+function updCheck(){$('check').disabled=!S.dirty}
+$('check').onclick=()=>{
+  if(!S||!S.dirty||S.act!==1||S.busy)return;ctx();coachOff();store.set('hint:drag',true);S.dirty=false;S.busy=true;$('check').disabled=true;
+  const S0=S;
+  const{st}=runCheck(B1,S.acc,(st,unl)=>{if(S!==S0)return;S.busy=false;
+    if(S.act===2){B1.render();B1.tiles().forEach((t,i)=>setTimeout(()=>t.classList.add('win'),i*90));play('win');buzz([20,40,20]);toast(S.checks===1?'Perfect order':S.checks<=3?'Nice ranking':'All in order');later(enterAct2,1500);return}
+    B1.render();if(S.checks===1)S.tip=true;sub1();
+    const locked=st.filter(x=>x==='ok').length,fresh=st.some((x,pos)=>x==='ok'&&unl[pos]);
+    if(fresh)play('lock');else if(st.includes('near'))play('near');else{play('miss');$('ladder').classList.add('shake');setTimeout(()=>$('ladder').classList.remove('shake'),520)}
+    toast(st.includes('near')&&!fresh?'Close':`${locked} of 5 locked`);
+    updCheck();
+  });
+  /* the result is saved the moment Check is tapped, so leaving during the flip can't buy a free look */
+  S.checks++;S.rows.push(st.map(sq3).join(''));
+  const nextNear=new Set();st.forEach((x,pos)=>{if(x==='near')nextNear.add(S.order[pos])});
+  st.forEach((x,pos)=>{if(x==='ok')S.lock[pos]=true});S.near=nextNear;
+  if(st.every(x=>x==='ok'))S.act=2;
+  save();
+};
+
+/* act 2: size it */
+function ask(){return cur.slices[cur.ask||0]}
+function whole(){return cur.price>=100}
+function step(){return whole()?1:.01}
+const r2=v=>Math.round(v*100)/100;
+function snap(v){const s=step();return r2(Math.round(v/s)*s)}
+function snapUp(v){const s=step();return r2(Math.ceil(v/s-1e-9)*s)}
+function snapDown(v){const s=step();return r2(Math.floor(v/s+1e-9)*s)}
+function tol(){const t=ask();return Math.max(.05*t.amt,.01*cur.price,step())}
+function band(){const t=ask(),d=tol();let lo=snapUp(t.amt-d),hi=snapDown(t.amt+d);if(lo>hi+1e-9)lo=hi=snap(t.amt);return{lo,hi}}
+function hintRange(a,b){const t=ask(),s=step(),G=tol()+2*s,bd=band();let lo=t.amt-Math.max(a*t.amt,G),hi=t.amt+Math.max(b*t.amt,G);
+  lo=Math.max(0,r2(Math.floor(lo/s+1e-9)*s));hi=Math.min(cur.price,r2(Math.ceil(hi/s-1e-9)*s));
+  /* never centre a hint on the answer: if the middle of the range would win, stretch the long side (or the other one, if the long side hits $0 or the price) */
+  const mid=()=>(lo+hi)/2,inB=v=>v>=bd.lo-1e-9&&v<=bd.hi+1e-9,up=()=>r2(Math.ceil((2*(bd.hi-mid())+2*s)/s-1e-9)*s),dn=()=>r2(Math.ceil((2*(mid()-bd.lo)+2*s)/s-1e-9)*s);
+  if(inB(mid())){const tryUp=()=>{const h=r2(hi+up());if(h<=cur.price+1e-9){hi=h;return true}return false},tryDn=()=>{const l=r2(lo-dn());if(l>=-1e-9){lo=Math.max(0,l);return true}return false};
+    if(b>=a){if(!tryUp())tryDn()}else{if(!tryDn())tryUp()}}
+  return{lo,hi}}
+function hintSeed(){const r=rng(7919*(cur.n+3));return[r()<.5,r()<.5]}
+function hintFor(stage){if(stage===5)return band();const[f1,f2]=hintSeed();return stage===2?(f1?hintRange(.45,.20):hintRange(.20,.45)):(f2?hintRange(.24,.08):hintRange(.08,.24))}
+function fmtG(v){return money(v,cur.cur,whole())}
+function cs(){return cur.cur==='USD'?'US$':'$'}
+function typedVal(){if(!S.typed)return null;const n=parseFloat(S.typed);return isNaN(n)?null:n}
+function drawDisp(){const d=$('disp');if(!S.typed){d.classList.add('empty');d.textContent=cs()+'0'}else{d.classList.remove('empty');d.textContent=cs()+S.typed}$('keys').querySelector('.go').disabled=typedVal()==null}
+function drawRange(){$('range').textContent=`Between ${fmtG(S.lo)} and ${fmtG(S.hi)}`}
+function drawDots(){$('dots').innerHTML=Array.from({length:6},(_,k)=>`<i class="${k<S.guesses.length?'on':''}"></i>`).join('')}
+function shakeDisp(){$('disp').classList.add('shake');setTimeout(()=>$('disp').classList.remove('shake'),520)}
+const DEL='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-5-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10l4 4M16 10l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function buildKeys(){const K=$('keys');K.innerHTML='';['1','2','3','4','5','6','7','8','9','.','0','del','go'].forEach(k=>{const b=document.createElement('button');b.type='button';
+  if(k==='del'){b.innerHTML=DEL;b.setAttribute('aria-label','Delete')}else if(k==='go'){b.textContent='Enter';b.className='go'}
+  else if(k==='.'){b.textContent='.';b.setAttribute('aria-label','Decimal point');if(whole())b.setAttribute('aria-disabled','true')}else b.textContent=k;
+  b.onclick=()=>keyIn(k);K.appendChild(b)})}
+function over(){toast(`That’s more than the ${money(cur.price,cur.cur)} price`)}
+function keyIn(k){if(!S||S.act!==2||S.busy)return;ctx();
+  if(k==='del'){S.typed=S.typed.slice(0,-1);play('key');drawDisp();return}
+  if(k==='go'){guess();return}
+  let n=S.typed;
+  if(k==='.'){if(whole()||n.includes('.'))return;n=(n||'0')+'.'}
+  else{if(n.includes('.')&&n.split('.')[1].length>=2){shakeDisp();return}n=n==='0'?k:n+k}
+  if(parseFloat(n)>cur.price+1e-9){over();shakeDisp();return}
+  S.typed=n;play('key');buzz(4);drawDisp()}
+/* physical keyboard for Size it. Enter only submits when focus isn't on a button or other control (those keep their own Enter) */
+const isCtl=el=>!!(el&&el.closest&&el.closest('button,a[href],input,textarea,select,summary,[contenteditable=""],[contenteditable=true],[role=button]'));
+document.addEventListener('keydown',e=>{if(!$('vPlay').classList.contains('on')||!S||S.act!==2||!$('done2').hidden||document.querySelector('.sheet.on'))return;if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
+  const tg=e.target,typing=!!(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable=""],[contenteditable=true]'));if(typing)return;
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();keyIn(e.key)}else if(e.key==='.'||e.key===','){e.preventDefault();keyIn('.')}else if(e.key==='Backspace'){e.preventDefault();keyIn('del')}else if(e.key==='Enter'&&!isCtl(tg)){e.preventDefault();keyIn('go')}});
+const ARROW={Higher:'↑',Lower:'↓'};
+const BW={ok:'Got it',hot:'Hot',warm:'Warm',cold:'Cold'};
+/* saved rows come back from storage, so every field is checked before it reaches the page */
+function rowEl(x,anim){const d=document.createElement('div');x=x||{};
+  if(x.t==='h'){d.className='hintrow';d.textContent=String(x.txt||'');return d}
+  const b=Object.prototype.hasOwnProperty.call(BW,x.b)?x.b:'cold',dir=x.dir==='Higher'||x.dir==='Lower'?x.dir:'',g=fmtG(Number(x.g)||0);
+  d.className='row'+(b==='ok'?' ok':'')+(anim?' in':'');
+  const a=document.createElement('div'),m=document.createElement('div'),c=document.createElement('div');
+  a.textContent=g;m.className='ar '+b;m.textContent=b==='ok'?'✓':ARROW[dir]||'';c.className=b;c.textContent=BW[b];
+  d.append(a,m,c);
+  d.setAttribute('aria-label',`${g}: ${b==='ok'?'got it':(dir?dir+', ':'')+b}`);return d}
+function enterAct2(){
+  setActs(2);const t=ask();
+  $('ask2').textContent=`How much of the ${money(cur.price,cur.cur)} goes to ${whoLower(t.who)}?`;$('sub2').textContent=t.label||'';
+  S.typed='';S.busy=false;buildKeys();drawDisp();drawDots();drawRange();$('play2').hidden=false;$('done2').hidden=true;$('live2').textContent='';
+  $('rows').innerHTML='';S.glog.forEach(x=>$('rows').appendChild(rowEl(x,false)));
+  if(S.act===3){sized(false);return}   // won Size it but hadn't tapped Next yet: show the estimate again
+  focusEl('ask2',true);
+}
+function applyHint(stage){const bd=band(),R=hintFor(stage);
+  if(stage===5){S.lo=bd.lo;S.hi=bd.hi}else{S.lo=Math.max(S.lo,R.lo);S.hi=Math.min(S.hi,R.hi)}
+  S.lo=Math.min(S.lo,bd.lo);S.hi=Math.max(S.hi,bd.hi);S.hints=stage;
+  const a=fmtG(S.lo),b=fmtG(S.hi);
+  const x={t:'h',s:stage,txt:stage===2?`Hint: it’s between ${a} and ${b}.`:stage===4?`Closer: between ${a} and ${b}.`:`Last guess. Anything from ${a} to ${b} wins.`};
+  S.glog.push(x);$('rows').appendChild(rowEl(x,false));return x.txt}
+function bringUp(el){try{if(!el)return;const r=el.getBoundingClientRect(),vh=window.innerHeight||0;if(vh&&r.bottom>vh)window.scrollBy(0,Math.ceil(r.bottom-vh)+8)}catch(e){}}
+function guess(){
+  const g=typedVal();if(g==null)return;
+  if(g>cur.price+1e-9){over();shakeDisp();return}
+  if(g<S.lo-1e-9||g>S.hi+1e-9){toast(`Between ${fmtG(S.lo)} and ${fmtG(S.hi)}`);shakeDisp();play('miss');return}
+  const t=ask(),bd=band(),ok=g>=bd.lo-1e-9&&g<=bd.hi+1e-9,err=Math.abs(g-t.amt)/t.amt;
+  let b,dir='';
+  if(ok)b='ok';else{dir=g<t.amt?'Higher':'Lower';b=err<=.15?'hot':err<=.35?'warm':'cold';
+    if(g<t.amt)S.lo=Math.min(snap(Math.max(S.lo,g+step())),bd.lo);else S.hi=Math.max(snap(Math.min(S.hi,g-step())),bd.hi)}
+  const x={g,b,dir};S.guesses.push(b);S.glog.push(x);$('rows').appendChild(rowEl(x,!reduced));S.typed='';drawDisp();drawDots();
+  if(ok){play('win');buzz([20,40,20]);S.act=3;S.a3=false;save();sized(true);return}
+  const m=S.guesses.length;let said=`${fmtG(g)}: ${dir}, ${b}.`;if(m===2||m===4||m===5)said+=' '+applyHint(m);
+  said+=m===5?'':` ${6-m} guesses left.`;$('live2').textContent=said;
+  play(b);buzz(8);drawRange();save();
+  bringUp($('rows').lastElementChild)
+}
+function sized(fresh){const t=ask(),bd=band(),last=S.glog.filter(x=>x&&x.t!=='h').pop();
+  const note=`The estimate is ${fmtG(t.amt)}. Anything from ${fmtG(bd.lo)} to ${fmtG(bd.hi)} counted.`;
+  $('note2').textContent=note;if(fresh)$('live2').textContent=`${last?fmtG(Number(last.g)||0)+': got it. ':''}${note}`;
+  $('play2').hidden=true;$('done2').hidden=false;try{$('toAct3').focus({preventScroll:true})}catch(e){}
+  bringUp($('toAct3'))}
+$('toAct3').onclick=()=>{if(!S||S.act!==3)return;play('tap');S.a3=true;save();enterAct3()};
+
+/* act 3: stack the levers */
+const lsolved=()=>!!S&&S.llock.length>0&&S.llock.every(Boolean);
+const LV=x=>cur.lever[S.lrank[x]];
+function clueOf(lv){return typeof lv.clue==='string'?lv.clue:''}
+const B3=makeBoard({L:$('levers'),live:$('live3'),order:()=>S.lorder,setOrder:a=>{S.lorder=a},locked:p=>!!S.llock[p],near:x=>S.lnear.has(x),clearNear:x=>S.lnear.delete(x),
+  item:x=>({w:LV(x).move,l:clueOf(LV(x))}),okMark:x=>lsolved()?'+'+money(pc(LV(x)),cur.cur):'✓',
+  active:()=>!!S&&S.act===3&&!S.busy&&!S.done&&!lsolved(),
+  snapshot:()=>({o:S.lorder.slice(),n:[...S.lnear],d:S.ldirty}),restore:s=>{S.lorder=s.o.slice();S.lnear=new Set(s.n);S.ldirty=s.d},
+  onRestore:()=>{upd3();sub3();save()},
+  onSel:on=>sub3(on?'Now tap where it goes.':null),
+  onCommit:(pos,quiet)=>{S.ldirty=true;upd3();if(!quiet){play('swap');buzz(10)}sub3();save()}});
+sortable(B3);
+function sub3(txt){$('sub3').textContent=txt||(lsolved()?'Here’s the math, per sale.':'Drag them in order. Same sales either way.')}
+function upd3(){$('check3').disabled=!S.ldirty}
+function leverAsk(){const o=String(cur.owner||'the owner').trim();return `You’re ${o}. Which move adds the most profit per sale?`}
+function enterAct3(){setActs(3);$('ask3').textContent=leverAsk();
+  if(lsolved())done3(false);else{B3.render();$('check3').hidden=false;$('toRes').hidden=true;$('note3').innerHTML='';sub3();upd3()}
+  focusEl('ask3',true);fitSoon()}
+function mathLines(){return S.lrank.map(k=>{const lv=cur.lever[k],v='+'+money(pc(lv),cur.cur);return typeof lv.math==='string'&&lv.math?`<div><span>${esc(lv.move)}: ${esc(lv.math)}</span><b>= ${v}</b></div>`:`<div><span>${esc(lv.move)}</span><b>${v}</b></div>`}).join('')}
+function done3(anim,msg){
+  B3.render();sub3();$('check3').hidden=true;$('toRes').hidden=false;$('note3').innerHTML=mathLines();
+  if(anim){B3.tiles().forEach((t,i)=>setTimeout(()=>t.classList.add('win'),i*90));play('win');buzz([20,40,20]);if(msg)toast(msg)}
+  try{$('toRes').focus({preventScroll:true})}catch(e){}save()}
+$('check3').onclick=()=>{
+  if(!S||!S.ldirty||S.act!==3||S.busy||lsolved())return;ctx();S.ldirty=false;S.busy=true;$('check3').disabled=true;
+  const S0=S,ord0=S.lorder.slice();
+  const{st}=runCheck(B3,S.lacc,(st,unl)=>{if(S!==S0)return;
+    if(S.lrev){   // third miss: show this check's colours, then slide into the right order
+      play('miss');
+      later(()=>{const before=B3.tiles().map(t=>({x:ord0[+t.dataset.pos],top:measure(t).top}));S.busy=false;
+        done3(false);B3.tiles().forEach(t=>{const b=before.find(o=>o.x===S.lorder[+t.dataset.pos]);if(!b||reduced)return;const dy=b.top-measure(t).top;if(!dy)return;
+          t.style.transition='none';t.style.transform=`translateY(${dy}px)`;void t.offsetWidth;t.style.transition='';t.classList.add('settle');t.style.transform=''});
+        play('lock');toast('Here’s the order')},reduced?0:500);return}
+    S.busy=false;
+    if(lsolved()){done3(true,S.lchecks===1?'Right call':'Got there');return}
+    B3.render();
+    const fresh=st.some((x,pos)=>x==='ok'&&unl[pos]);
+    if(fresh)play('lock');else if(st.includes('near'))play('near');else{play('miss');$('levers').classList.add('shake');setTimeout(()=>$('levers').classList.remove('shake'),520)}
+    toast(`${st.filter(x=>x==='ok').length} of 3 locked. ${3-S.lchecks} ${3-S.lchecks===1?'check':'checks'} left`);
+    upd3();
+  });
+  /* saved the moment Check is tapped: leaving during the flip or the reveal can't buy a free check */
+  S.lchecks++;const solved=st.every(x=>x==='ok');S.lrows.push(solved?'🟩':st.includes('ok')?'🟨':'⬜');
+  const nn=new Set();st.forEach((x,pos)=>{if(x==='near')nn.add(S.lorder[pos])});st.forEach((x,pos)=>{if(x==='ok')S.llock[pos]=true});S.lnear=nn;
+  if(!solved&&S.lchecks>=3){S.lorder=S.lorder.map((_,k)=>k);S.llock=S.lorder.map(()=>true);S.lnear=new Set();S.lrev=true}
+  save();
+};
+$('toRes').onclick=finish;
+
+/* score, streak, rank */
+const LPTS={1:20,2:12,3:6,4:2};
+function parts(r){const c=Number(r.checks)|0,g=Number(r.guesses)|0,cl=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+  if(Number(r.v)>=6)return[cl(50-10*(c-1),10,50),cl(30-4*(g-1),10,30),LPTS[r.lc]||0];
+  return[cl(50-10*(c-1),10,50),cl(30-6*(g-1),6,30),r.lever?20:0]}
+function scoreOf(r){return parts(r).reduce((a,b)=>a+b,0)}
+function praise(s){return s>=95?'Brilliant':s>=80?'Sharp':s>=65?'Solid':s>=50?'Not bad':'You got there'}
+function dailyDays(){const res=store.get('res',{});return Object.values(res).filter(counts).length}
+function streakNow(){const res=store.get('res',{});const t=todayIdx();let n=0;for(let i=t;i>=0;i--){const r=res[P[i].id];if(counts(r))n++;else if(i===t)continue;else break}return n}
+function rankFor(days){let r=RANKS[0],nx=RANKS[1];RANKS.forEach((x,k)=>{if(days>=x[1]){r=x;nx=RANKS[k+1]||null}});return{r,nx}}
+function finish(){
+  if(!S||S.done||!lsolved())return;const res=store.get('res',{});
+  const lc=S.lrev?4:Math.max(1,Math.min(3,S.lchecks));
+  const rec={v:6,checks:S.checks,guesses:S.guesses.length,lc,lrows:S.lrows,lever:lc===1,rows:S.rows,g:S.guesses,daily:!!S.daily&&graceOk(S.i)};
+  const msgs=[];
+  if(!res[cur.id]){
+    const prev=results().filter(x=>x.p.id!==cur.id),sc=scoreOf(rec);
+    if(prev.length>=1&&sc>Math.max(...prev.map(x=>x.s)))rec.pb=true;
+    const n=shields();rec.saved=!!S.saved&&!rec.daily&&n>0;
+    if(rec.saved){store.set('shields',n-1);msgs.push('Streak saved')}
+    res[cur.id]=rec;store.set('res',res);
+    if(rec.daily){const sk=streakNow(),m=shields();if(sk>0&&sk%7===0&&m<MAXSH){store.set('shields',m+1);rec.shieldEarned=true;res[cur.id]=rec;store.set('res',res);msgs.push(`Streak shield earned. You have ${m+1}.`)}}
+  }
+  S.done=true;store.del('prog:'+cur.id);
+  renderResult(cur,res[cur.id],true);
+  msgs.forEach((m,k)=>later(()=>toast(m,1800),k*2000));
+}
+function shareText(p,r){
+  const sq=x=>x==='ok'?'🟩':x==='hot'?'🟨':'⬜';
+  const url=SITE_URL?'\n'+SITE_URL:'';
+  const last=Number(r.v)>=6?(Array.isArray(r.lrows)?r.lrows.join(''):''):(r.lever?'🟩':'⬛');
+  /* each act's last line is labelled, so the grid reads without a key */
+  const rows=(Array.isArray(r.rows)?r.rows:[]).map(String),lab=(s,l)=>s?`${s} ${l}`:l;
+  const rank=rows.length?rows.slice(0,-1).concat(lab(rows[rows.length-1],'Rank')).join('\n'):'Rank';
+  return `Dollar Trail #${p.n}: ${scoreOf(r)}/100\n${rank}\n${lab((Array.isArray(r.g)?r.g:[]).map(sq).join(''),'Size')}\n${lab(last,'Lever')}${url}`;
+}
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+let cdT=null;
+let resDay=null;
+function countdown(){const el=$('cd');if(!el)return;if(resDay!=null&&dayNo()!==resDay){const nx=el.closest('.next');if(nx)nx.textContent='A new puzzle is up.';clearInterval(cdT);return}const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);let s=Math.max(0,Math.floor((m-n)/1000));const h=String(Math.floor(s/3600)).padStart(2,'0');s%=3600;el.textContent=`${h}:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+let rcFresh=false,rcPlayed=false;
+function setRc(open,anim,scroll){const R=$('receipt'),b=$('openRc');R.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide receipt':'See where your money went';
+  if(open){if(scroll)try{R.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}catch(e){}trail(anim)}else untrail()}
+$('openRc').onclick=()=>{play('tap');if($('receipt').hidden){const anim=rcFresh&&!rcPlayed;rcPlayed=true;setRc(true,anim,true)}else setRc(false)};
+function renderResult(p,r,fresh){
+  cur=p;const sc=scoreOf(r),tot=p.price,sk=streakNow();
+  $('resTop').innerHTML=`<div class="praise">${praise(sc)}</div><div class="big" aria-label="Score ${sc} out of 100">${sc}<small>/100</small></div><div class="title-line">${esc(rankFor(dailyDays()).r[0])}</div><div class="streak">${sk>0?`${sk}-day streak`:'Start a streak tomorrow'}</div>${fresh&&r.pb?'<div class="stamp">New personal best</div>':''}
+    <p class="wow" id="wow"></p>
+    <div><button class="pill" id="copy">Share</button></div>
+    ${!PREVIEW||p.n-1===todayIdx()?`<div class="next">Next one in <b id="cd"></b></div>`:''}${p.n-1===dayNo()&&teaseFor(dayNo())?`<div class="tease">Tomorrow: ${esc(teaseFor(dayNo()))}.</div>`:''}`;
+  $('wow').textContent=p.wow||'';
+  const pct=v=>(Math.max(0,Number(v)||0)/tot*100).toFixed(2);
+  const bars=p.slices.map((s,k)=>`<i style="width:${pct(s.amt)}%;background:${COLORS[k]}"></i>`).join('')+(p.rest>0?`<i style="width:${pct(p.rest)}%;background:#e2e2dd"></i>`:'');
+  /* the small number under each amount is that slice's share of the price paid (so a 13% tax on a pre-tax price reads lower) */
+  const share=v=>{const x=Math.max(0,Number(v)||0)/tot*100;return x>0&&x<1?'<1%':Math.round(x)+'%'};
+  const lines=p.slices.map((s,k)=>{const u=safeUrl(s.url);const src=u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.src||'Source')}</a>`:esc(s.src||'Our own reasoning, no single source');
+    const lo=Number(s.lo),hi=Number(s.hi),rg=isFinite(lo)&&isFinite(hi)&&s.lo!=null&&s.hi!=null&&Math.abs(hi-lo)>=.005?` Range ${money(lo,p.cur)} to ${money(hi,p.cur)}.`:'';
+    const tie=s.tie&&k>0?` Close to ${esc(whoLower(String(p.slices[k-1].who||'')))}: either order counts.`:'';
+    return `<div class="line"><button aria-expanded="false"><i class="sw" style="background:${COLORS[k]}" aria-hidden="true"></i><span class="nm">${esc(s.who)}<small>${esc(s.label)}</small></span><span class="amt"><span class="num" data-v="${Number(s.amt)||0}">${money(s.amt,p.cur)}</span><small><span class="sr">share of price </span>${share(s.amt)}</small></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="more"><p>${esc(s.logic)}</p><p><span class="conf ${confOf(s.conf)}">${confOf(s.conf)[0].toUpperCase()+confOf(s.conf).slice(1)} confidence.</span>${rg}${tie}</p><p class="src">Source: ${src}</p></div></div>`}).join('');
+  const rest=p.rest>0?`<div class="rest"><span>Everyone else: card fees, bills, small costs</span><span>${money(p.rest,p.cur)}</span></div>`:'';
+  const pu=safeUrl(p.purl);
+  $('receipt').innerHTML=`<div class="rc-h">Receipt No. ${esc(no(p))}, ${dateFor(p.n-1)}</div>
+    <div class="rc-item"><span>${esc(p.item)}${p.place?`<small>${esc(p.place)}</small>`:''}</span><b>${money(p.price,p.cur)}</b></div>
+    <div class="trail" aria-hidden="true"><div class="track"><i class="coin"></i></div><div class="bar">${bars}</div></div>
+    <div class="lhead" aria-hidden="true"><span>Who gets paid</span><span>Share of price</span></div>
+    <div class="lines">${lines}${rest}</div>
+    <div class="est">Estimate from public data</div>
+    <p class="src" style="margin-top:10px">Price: ${pu?`<a href="${esc(pu)}" target="_blank" rel="noopener noreferrer nofollow">${esc(p.psrc||'source')}</a>`:esc(p.psrc||'')}.</p>
+    <button class="argue" id="argue">Dispute a number</button>`;
+  $('receipt').querySelectorAll('.line>button').forEach(b=>b.onclick=()=>{const l=b.parentNode;const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);play('tap')});
+  $('argue').onclick=()=>openSheet('sArgue');
+  const txt=shareText(p,r);
+  $('copy').onclick=async()=>{play('tap');if(navigator.share&&mq('(pointer:coarse)')){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+    if(await copyText(txt))toast('Copied results to clipboard');else toast('Couldn’t copy. Try again.')};
+  $('argueQ').textContent=`#${p.n}: ${p.item}, ${money(p.price,p.cur)}. Which slice looks wrong?`;
+  show('vRes');resDay=dayNo();clearInterval(cdT);countdown();cdT=setInterval(countdown,1000);
+  rcFresh=!!fresh;rcPlayed=false;
+  if(fresh)setRc(false);else setRc(true,false,false);
+  try{$('resTop').focus({preventScroll:true})}catch(e){}
+  if(fresh){play('ching');if(r.pb)later(()=>play('lock'),600);if(r.shieldEarned)later(()=>play('lock'),900)}
+}
+
+/* follow the dollar: the receipt reveal, runs when the receipt is opened */
+function untrail(){if(trailSkip){$('receipt').removeEventListener('pointerdown',trailSkip);trailSkip=null}}
+function trail(anim){
+  const R=$('receipt'),p=cur,segs=[...R.querySelectorAll('.bar i')],lines=[...R.querySelectorAll('.line')],coin=R.querySelector('.coin');
+  untrail();
+  const end=()=>{untrail();R.classList.remove('rv');segs.forEach(s=>s.classList.add('go'));R.querySelectorAll('.line,.rest').forEach(l=>l.classList.add('in'));if(coin)coin.style.left='100%';R.querySelectorAll('.num').forEach(n=>n.textContent=money(+n.dataset.v,p.cur))};
+  if(!anim||reduced||!coin){end();return}
+  R.classList.add('rv');let skipped=false;
+  R.querySelectorAll('.num').forEach(n=>n.textContent=money(0,p.cur));
+  let acc=0;
+  lines.forEach((l,k)=>later(()=>{if(skipped)return;acc+=Number(p.slices[k].amt)||0;
+    if(segs[k])segs[k].classList.add('go');l.classList.add('in');coin.style.left=Math.min(100,acc/p.price*100)+'%';
+    const nm=l.querySelector('.num');if(nm)countUp(nm,Number(p.slices[k].amt)||0,500,p.cur);play('hop',k)},120+k*320));
+  later(()=>{if(skipped)return;segs.slice(lines.length).forEach(s=>s.classList.add('go'));const r=R.querySelector('.rest');if(r)r.classList.add('in');coin.style.left='100%'},2000);
+  later(()=>{if(skipped)return;end();play('lock')},2200);
+  trailSkip=()=>{if(R.classList.contains('rv')){skipped=true;end()}};R.addEventListener('pointerdown',trailSkip);
+}
+function countUp(el,v,ms,c){const t0=performance.now();const f=t=>{if(!el.isConnected)return;if(!el.closest('.rv')){el.textContent=money(v,c);return}const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,3);el.textContent=money(v*e,c);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* start screen */
+function renderHome(){
+  const res=store.get('res',{});homeDay=dayNo();
+  if(outOfDays()){$('homeLede').textContent='Season 1 is done. New receipts soon.';$('start').hidden=true;$('homeMeta').innerHTML=''}
+  else{const t=todayIdx(),p=P[t];$('start').hidden=false;const done=res[p.id],prog=store.get('prog:'+p.id,null);
+    let lede='Where your money goes. One price a day.';
+    if(done){const tz=teaseFor(t);lede=tz?`You scored ${scoreOf(done)} today. Tomorrow: ${tz}.`:`You scored ${scoreOf(done)} today. See your receipt?`}
+    else if(prog)lede='You’re partway through today’s puzzle.';
+    else{const sk=streakNow(),y=t-1;
+      if(sk>0)lede=`Keep your ${sk}-day streak going.`;
+      else if(y>=0&&!res[P[y].id]&&shields()>0&&y-1>=0&&counts(res[P[y-1].id]))lede='You missed yesterday. A shield can save your streak.'}
+    $('homeLede').textContent=lede;
+    $('start').textContent=done?'See results':prog?'Continue':'Play';
+    const dd=launch();dd.setDate(dd.getDate()+t);
+    $('homeMeta').innerHTML=`${esc(dd.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'}))}<span>No. ${esc(no(p))}</span><span class="by">by Meesam Merchant</span>`}
+}
+
+/* past receipts: month calendar with your scores */
+const SH_FILL='<svg class="sh" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 .6 9.4 2.2v3.6c0 2.8-1.9 4.8-4.4 5.6C2.5 10.6.6 8.6.6 5.8V2.2z" fill="currentColor"/></svg>';
+const SH_LINE='<svg class="sh" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1.2 8.8 2.6v3.2c0 2.4-1.6 4.2-3.8 5C2.8 10 1.2 8.2 1.2 5.8V2.6z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+function openPast(){
+  const res=store.get('res',{}),t=todayIdx(),dn=dayNo(),isOpen=k=>PREVIEW||k<=dn;
+  const A=$('arch');A.innerHTML='';let played=0,openCount=0,sum=0;
+  const add=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;A.appendChild(e);return e};
+  P.forEach((q,k)=>{
+    const d=launch();d.setDate(d.getDate()+k);
+    if(k===0||d.getDate()===1){add('div','mo',esc(d.toLocaleDateString('en-CA',{month:'long',year:'numeric'})));
+      ['S','M','T','W','T','F','S'].forEach(x=>add('div','dow',x).setAttribute('aria-hidden','true'));
+      for(let s=0;s<d.getDay();s++)add('span','').setAttribute('aria-hidden','true')}
+    const r=res[q.id],open=isOpen(k),elig=!r&&canShield(k);
+    if(open)openCount++;
+    const b=add('button','');const when=d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+    if(r){const s=scoreOf(r);played++;sum+=s;b.classList.add(s>=80?'g':s>=50?'a':'l');b.innerHTML=`<span class="d" aria-hidden="true">${d.getDate()}</span><span aria-hidden="true">${s}</span>${r.saved?SH_FILL:''}`}
+    else{b.innerHTML=`<span aria-hidden="true">${d.getDate()}</span>${elig?SH_LINE:''}`;if(!open){b.classList.add('lock');b.disabled=true;b.setAttribute('aria-disabled','true')}}
+    if(k===dn)b.classList.add('today');
+    b.setAttribute('aria-label',`${when}: No. ${q.n}, ${q.item}${r?`, score ${scoreOf(r)}${r.saved?', saved with a shield':''}`:open?', not played':', locked'}${elig?', can save your streak':''}`);
+    if(open)b.onclick=()=>{ctx();play('tap');
+      if(r){closeSheets();fromArchive=k!==t;renderResult(q,r,false);return}
+      if(canShield(k)){openShield(k);return}
+      closeSheets();fromArchive=k!==t;startPuzzle(k)};
+  });
+  const base=PREVIEW?'Preview: every puzzle is open so you can try them all.':'Play any day you missed. Only today counts toward your streak, unless you use a shield.';
+  $('pastNote').textContent=base+` ${played} of ${openCount} played${played?`, average ${Math.round(sum/played)}`:''}.`;
+  openSheet('sPast');
+  const tc=A.querySelector('.today');if(tc)try{tc.scrollIntoView({block:'nearest'})}catch(e){}
+}
+
+/* streak shields */
+let shieldK=null;
+function openShield(k){shieldK=k;const q=P[k];$('shieldQ').textContent=`Play No. ${q.n} now and it counts toward your streak, as if you played it that day. Uses 1 shield. You have ${shields()}.`;openSheet('sShield')}
+$('useShield').onclick=()=>{const k=shieldK;if(k==null)return;play('tap');closeSheets();fromArchive=true;startPuzzle(k,{saved:true})};
+$('noShield').onclick=()=>{const k=shieldK;if(k==null)return;play('tap');closeSheets();fromArchive=true;startPuzzle(k,{saved:false})};
+
+/* stats */
+function openStats(){
+  const L=results(),res=store.get('res',{}),tp=P[todayIdx()],tr=!outOfDays()&&res[tp.id];
+  const avg=L.length?Math.round(L.reduce((a,x)=>a+x.s,0)/L.length):0;
+  const cells=[[L.length,'Played'],[avg,'Avg score'],[streakNow(),'Streak'],[bestRun(),'Best streak']];
+  const days=dailyDays(),{r:rk,nx}=rankFor(days);
+  const punch=nx?Array.from({length:nx[1]-rk[1]},(_,i)=>`<i class="${i<days-rk[1]?'on':''}"></i>`).join(''):'';
+  let today='';if(tr){const[a,b,c]=parts(tr);today=`<p class="today">Today: Rank ${a}, Size ${b}, Lever ${c}</p>`}
+  $('rankBox').innerHTML=`<div class="rankline">Title: <b>${esc(rk[0])}</b>${nx?`. ${nx[1]-days} more ${nx[1]-days===1?'day':'days'} to ${esc(nx[0])}`:''}</div>${punch?`<div class="punch" aria-hidden="true">${punch}</div>`:''}${today}`;
+  $('st4').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
+  const cnt=BANDS.map(()=>0);L.forEach(x=>cnt[bandOf(x.s)]++);const max=Math.max(1,...cnt),tb=tr?bandOf(scoreOf(tr)):-1;
+  const D=$('dist');
+  if(!L.length)D.innerHTML='';
+  else{D.innerHTML=BANDS.map((b,k)=>`<div><span>${b[1]}</span><i class="${k===tb?'today':''}" role="img" aria-label="${b[1]}: ${cnt[k]}">${cnt[k]}</i></div>`).join('');
+    const bars=[...D.querySelectorAll('i')],tw=k=>(cnt[k]/max*100)+'%';
+    if(reduced)bars.forEach((b,k)=>b.style.width=tw(k));
+    else requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach((b,k)=>{b.style.transitionDelay=k*60+'ms';b.style.width=tw(k)})))}
+  const n=shields(),shl=`Streak shields: ${n} of ${MAXSH}. You earn one every 7 days in a row.`;
+  if(!L.length)$('stnote').innerHTML=`Play today’s puzzle to start your stats.<br>${shl}`;
+  else{const pb=L.reduce((a,x)=>x.s>a.s?x:a,L[0]);$('stnote').innerHTML=`Personal best: ${pb.s} on No. ${esc(no(pb.p))}<br>${shl}`}
+  openSheet('sStats');
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stats]');if(b){play('tap');openStats()}});
+
+$('start').onclick=()=>{ctx();play('tap');fromArchive=false;const t=todayIdx(),res=store.get('res',{});res[P[t].id]?renderResult(P[t],res[P[t].id],false):startPuzzle(t)};
+$('pastBtn').onclick=openPast;
+function goHome(){play('tap');clearInterval(cdT);renderHome();show('vHome')}
+$('back').onclick=goHome;$('back2').onclick=goHome;
+let homeDay=null;
+function homeFresh(force){if($('vHome').classList.contains('on')&&(force||homeDay!==dayNo()))renderHome()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')homeFresh(true)});
+window.addEventListener('focus',()=>homeFresh(false));
+setInterval(()=>homeFresh(false),15000);
+
+/* sheets */
+let lastFocus=null;
+function openSheet(id){const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('.sheet')))lastFocus=ae;document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));const s=$(id);s.classList.add('on');$('wrap').inert=true;document.body.classList.add('locked');const x=s.querySelector('[data-close]');try{x.focus()}catch(e){}}
+function closeSheets(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$('wrap').inert=false;document.body.classList.remove('locked');if(lastFocus)try{lastFocus.focus()}catch(e){}}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>{play('tap');openSheet(b.dataset.sheet)});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sheet.on')){e.preventDefault();closeSheets()}});
+$('again').onclick=()=>openPast();
+$('argueCopy').onclick=async()=>{const t=$('argueT').value.trim();if(!t){toast('Write something first');return}if(await copyText(`Dollar Trail #${cur?cur.n:''}: ${t}`))toast('Copied');else toast('Press and hold to copy')};
+
+/* How to play example: built from the season's last puzzle so it always names a real item */
+function drawHelpEx(){const q=P[P.length-1],E=$('helpEx');if(!q||!E||!Array.isArray(q.slices)||q.slices.length<5){if(E)E.hidden=true;return}
+  E.innerHTML=[[0,'o'],[2,'y'],[4,'']].map(([k,c],i)=>`<div${c?` class="${c}"`:''}><span>${i+1}</span>${esc(q.slices[k].who)}</div>`).join('')}
+drawHelpEx();drawSnd();renderHome();booted=true;
+})();
+</script>
+</body>
+</html>
