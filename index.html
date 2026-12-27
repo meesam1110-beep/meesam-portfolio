@@ -717,7 +717,7 @@ document.querySelectorAll('.split').forEach(el=>{
  for(const c of t){const o=document.createElement('span');o.className='ch';o.setAttribute('aria-hidden','true');const i=document.createElement('span');i.textContent=c===' '?'\u00a0':c;i.style.setProperty('--i',k++);o.appendChild(i);el.appendChild(o);}
 });
 const ROLLS=[
- {r:'-1.2deg',dur:'38s',dir:'normal',f:[['duca1','duca','DUCA'],['duca4','duca'],['booth','ja-sales','JA'],['pin4','pin'],['pivot1','pivot','Pivot Labs'],['trail','off'],['case2','yorkace','Top 3'],['oweek','school'],['pin2','pin'],['case3','sas'],['cityv','day14'],['books','day21']]}
+ {r:'-1.2deg',dur:'41s',dir:'normal',f:[['booth','ja-sales','JA'],['pitch','ja-sales'],['strip11','pin'],['pin4','pin'],['tnc','tnc'],['oweek','school'],['crew2','off'],['case2','yorkace','Top 3'],['strip68','ja'],['n_jats','ja'],['off2','off'],['pivot1','pivot','Pivot Labs'],['trail','off']]}
 ];
 let fnum=1,seed=3;
 document.getElementById('strips').innerHTML=ROLLS.map((ro,ri)=>{
