@@ -20,9 +20,9 @@
 <title>Meesam Ali Merchant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>:root{--t1:11px;--t2:14px;--t3:clamp(16px,.25vw + 15px,18px);--t4:clamp(22px,2.2vw,30px);--t5:clamp(32px,4vw,56px);--t6:clamp(52px,9vw,140px);--t7:clamp(80px,16.5vw,250px);--white:#f7f3ec}
+<style>:root{--t1:12px;--t2:14px;--t3:clamp(16px,.25vw + 15px,18px);--t4:clamp(22px,2.2vw,30px);--t5:clamp(32px,4vw,56px);--t6:clamp(52px,9vw,140px);--t7:clamp(80px,16.5vw,250px);--white:#f7f3ec}
 
-:root{color-scheme:dark;--bg:#08090b;--ink:#f1ede6;--mut:#9d988f;--dim:#6d6962;--line:#22252a;--red:#e5262b;--blue:#3150ff;--amber:#f0b43c}
+:root{color-scheme:dark;--bg:#08090b;--ink:#f1ede6;--mut:#a8a39a;--dim:#8a857d;--line:#22252a;--red:#e5262b;--blue:#3150ff;--amber:#f0b43c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:var(--t3)/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -296,7 +296,7 @@ html.pre .ch>span,html.pre .mark path,html.pre .tape,html.pre .name .ul path,htm
  .spread .sm{display:none}
  .cols{grid-template-columns:minmax(0,1fr)}
  .cap{flex-direction:column;align-items:flex-start}
- .meta .loc{display:none}
+ .meta .loc{display:block;width:100%;color:#4d483f}
  .sechead{flex-direction:column;align-items:flex-start}
  .tick{align-items:flex-start;text-align:left}
  .chart{height:440px}
@@ -312,7 +312,7 @@ html.pre .ch>span,html.pre .mark path,html.pre .tape,html.pre .name .ul path,htm
 .qband{padding-top:clamp(92px,14vw,192px);padding-bottom:clamp(92px,14vw,192px);border-top:1px solid var(--line)}
 .qband .lab{display:block;color:var(--mut);font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px}
 .qband blockquote{margin:0;font:400 var(--t6)/1 "Instrument Serif",serif;letter-spacing:-.02em;max-width:18ch}
-.qband blockquote .w{opacity:.14;transition:opacity .35s}
+.qband blockquote .w{opacity:.32;transition:opacity .35s}
 .qband blockquote .w.on{opacity:1}
 .qband blockquote em{font-style:italic;position:relative;display:inline-block}
 .qband blockquote em svg{position:absolute;left:-2%;right:-2%;bottom:-.12em;width:104%;height:.26em;overflow:visible}
@@ -439,6 +439,41 @@ body>nav.pad.paperbar .me i{background:#e5262b}
 @media(prefers-reduced-motion:reduce){.said.lead blockquote path{stroke-dashoffset:0;transition:none}}
 .vis{display:inline-flex;align-items:center;gap:8px;color:#5f5a51}.vis[hidden]{display:none}.vis i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2.4s ease-in-out infinite}
 .fill{display:none!important}
+
+/* one strip (Dec 25) */
+#hero .strips{flex:1;justify-content:center}
+#strips .frame{height:clamp(150px,24vh,230px)}
+@media(min-width:1000px){#strips .frame{height:clamp(190px,30vh,300px)}}
+/* structured receipts (Dec 25) */
+.rrow{align-items:stretch}
+.rc{transform:none;display:flex;flex-direction:column;padding:20px 20px 24px}
+.rc .st{display:flex;justify-content:space-between;align-items:baseline;text-align:left;font-size:var(--t1);letter-spacing:.1em;color:#6b655c}
+.rc .st b{display:inline;font:800 var(--t2)/1.2 "Inter Tight",sans-serif;letter-spacing:.04em;color:#141311}
+.rc .it{margin:4px 0 0}
+.rc .it b{font:800 var(--t4)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.rc .rows{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:8px;align-items:baseline}
+.rc .rows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3b3832}
+.rc .rows b{font-weight:400;text-align:right;white-space:nowrap;color:#141311}
+.rc .grow{flex:1}
+.rc .tot{font-weight:600}
+.rc .bc{height:24px;margin:16px auto 4px}
+@media(max-width:380px){.rc{flex-basis:88%;padding:18px 16px 22px}.rc .rows{column-gap:12px}.rc .rows span{white-space:normal;overflow:visible}}
+
+/* visitor panel fixes (Dec 25) */
+.lede,.said p,.body p{letter-spacing:0}
+.lbar{background:rgba(11,12,15,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.dbar{background:linear-gradient(#000c,#0000)}
+@media(max-width:560px){.crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;min-width:0}.crumbs>*{flex:none}.crumbs b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}
+.body p:first-child:not(.dc)::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.body p.dc::first-letter{font:400 italic 3.4em/0.8 "Instrument Serif",serif;float:left;margin:8px 8px 0 0;color:var(--white)}
+.cap{background:linear-gradient(to top,#08090b 0%,#08090bd9 55%,#08090b00 100%);padding-top:56px}
+.rcount{display:none;color:var(--mut);margin:8px 0 0}
+@media(max-width:899px){.rcount{display:block}}
+@media(min-width:900px){.spread.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spread.two .big{grid-row:auto}.spread.two figure,.spread.two .sm{aspect-ratio:4/3;height:auto}}
+.rc .pf em{flex-basis:100%}
+#ylab{display:none}
+.loc{text-wrap:balance}.yrsbtn .t{text-wrap:balance}.yrsbtn .t i{white-space:nowrap}
+.body p.dc::first-letter{margin:6px 6px 0 0}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STLDJVVQ4V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-STLDJVVQ4V');</script>
@@ -451,7 +486,7 @@ body>nav.pad.paperbar .me i{background:#e5262b}
   <p class="ld-sub mono"><span>Ali Merchant</span><i></i><span>Schulich BBA '29</span><i></i><span>Toronto</span></p>
   <p class="ld-skip mono">Tap to skip</p>
 </div>
-<nav class="pad"><a class="me" href="#/"><i></i><span class="full">Meesam Ali Merchant</span><span class="short">Meesam</span></a><a class="ver mono" href="v1/index.html" title="See the version before this one"><s>v1</s><b>v2</b></a><a class="cta" href="https://calendly.com/meesam1110/coffee-chat-with-meesam" target="_blank" rel="noopener">Book a chat</a></nav>
+<nav class="pad"><a class="me" href="#/"><i></i><span class="full">Meesam Ali Merchant</span><span class="short">Meesam</span></a><a class="cta" href="https://calendly.com/meesam1110/coffee-chat-with-meesam" target="_blank" rel="noopener">Book a chat</a></nav>
 
 <header id="hero">
   <div class="sheethead pad mono"><span>Contact sheet · Roll 01 · 2021 to 2026</span><span class="r">Developed in Toronto · <b id="clk"></b></span></div>
@@ -459,7 +494,7 @@ body>nav.pad.paperbar .me i{background:#e5262b}
   <div class="herofoot pad">
     <div class="now"><span class="mono">Now</span><span class="typed" id="typed" aria-live="off"></span></div>
     <h1 class="name"><span class="l1 split">Meesam</span><span class="l2wrap"><span class="l2 split">Ali Merchant</span><svg class="ul" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,7 C18,3.5 42,8.5 60,5.5 S88,3 99,6"/></svg></span></h1>
-    <div class="meta"><span class="mono loc">Schulich BBA '29 · English, Hindi, some Arabic</span><span class="mono vis" id="vis" hidden><i></i><b id="visn"></b> all-time visitors</span><span class="hint mono"><b></b>Tap any frame. Everything opens.</span></div>
+    <div class="meta"><span class="mono loc">Schulich BBA '29 · Finance, consulting, AI</span><span class="mono vis" id="vis" hidden><i></i><b id="visn"></b> all-time visitors</span><span class="hint mono"><b></b>Tap any frame. Everything opens.</span></div>
   </div>
   <div id="dark"></div>
 </header>
@@ -485,6 +520,7 @@ body>nav.pad.paperbar .me i{background:#e5262b}
   <div class="sprk" aria-hidden="true"></div>
   <div class="sechead"><h2><span class="rollno">Roll 04 · Proof</span>Skills, <i>with receipts.</i></h2><div class="tick mono"><b><em>&#9650;</em>6 skills</b><span>One skill per receipt. Every line is real.</span></div></div>
   <div class="rrow" id="rrow"></div>
+  <p class="rcount mono">Swipe for all 6 receipts &rarr;</p>
 </section>
 
 <section id="yrs" class="pad" aria-label="Over the years">
@@ -503,6 +539,8 @@ body>nav.pad.paperbar .me i{background:#e5262b}
   <p>Finance, consulting, or something you're building. Grab a time and let's talk it through.</p>
   <div class="links">
     <a class="p" href="https://calendly.com/meesam1110/coffee-chat-with-meesam" target="_blank" rel="noopener">Book a chat</a>
+    <a href="mailto:meesam1110@gmail.com">Email me</a>
+    <a href="files/Meesam_Ali_Merchant_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute; (PDF)</a>
     <a href="https://www.linkedin.com/in/meesam-ali-merchant/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://instagram.com/meesam.merchant" target="_blank" rel="noopener">Instagram</a>
   </div>
@@ -521,7 +559,7 @@ const RBC_JA='https://www.rbc.com/en/future-launch/resource-type/programs-servic
 const L={
  duca:{skills:['Consultative selling','Explaining complex products','Training a team','Fraud checks'],kicker:'Work',title:'DUCA',sub:'on the other end of the line',ring:'duca1',thumb:'duca2',
   ledger:[['Role','Financial Services Representative'],['Where','DUCA Financial Services Credit Union'],['When','May 2026 to now'],['Base','North York']],
-  lede:'I\'m the person DUCA members reach when they call about their money. Set a $15K target for Market-Linked GICs. Sold <em>$350K+</em>.',
+  lede:'I\'m the person DUCA members reach when they call about their money. Against a $15K target for Market-Linked GICs, I sold <em>$350K+</em>.',
   photos:['duca1','duca2','duca3','duca4','duca5'],
   stats:[['$350K+','Market-Linked GICs sold, against a $15K target'],['23x','Over the target'],['200+','Members helped every month'],['$8M+','In TFSA, RRSP, RESP and term deposit investments facilitated']],
   body:['Every day I take member calls: deposits, withdrawals, bill payments, account questions, and the occasional fraud case where I verify identities and lock things down fast.',
@@ -563,7 +601,7 @@ const L={
   fill:['Add your group\'s company name and what they\'re building.','Add a photo with your group.'],
   links:[['RBC on JA Canada',RBC_JA]]},
 
- pivot:{skills:['Founding a team','Running events','Podcast production','Partnerships'],kicker:'Built · Startup',title:'The Pivot Labs',sub:'founder and president',ring:'pivot1',thumb:'pivot1',
+ pivot:{skills:['Founding a team','Running events','Podcast production','Partnerships'],kicker:'Built · Student org',title:'The Pivot Labs',sub:'founder and president',ring:'pivot1',thumb:'pivot1',
   ledger:[['Role','Founder and President'],['What','Ratified York University student organization'],['Since','January 2026'],['Team','10 founding executives']],
   lede:'I started The Pivot Labs in January 2026 to help students explore careers and meet the people already doing the work. Year one: <em>50+</em> members.',
   photos:['pivot2'],
@@ -679,14 +717,12 @@ document.querySelectorAll('.split').forEach(el=>{
  for(const c of t){const o=document.createElement('span');o.className='ch';o.setAttribute('aria-hidden','true');const i=document.createElement('span');i.textContent=c===' '?'\u00a0':c;i.style.setProperty('--i',k++);o.appendChild(i);el.appendChild(o);}
 });
 const ROLLS=[
- {r:'-1.4deg',dur:'80s',dir:'normal',f:[['duca1','duca','DUCA'],['duca4','duca'],['school2','day20'],['kumon','kumon'],['duca2','duca'],['oweek','school','Schulich'],['cityv','day14'],['books','day21']]},
- {r:'.9deg',dur:'94s',dir:'reverse',f:[['booth','ja-sales','JA'],['pin1','pin'],['pivot1','pivot','Pivot Labs'],['pin4','pin'],['pitch','ja-sales'],['pin2','pin','Pinnacle'],['ja3','ja'],['ja4','ja-finance']]},
- {r:'-.5deg',dur:'86s',dir:'normal',f:[['case2','yorkace','Top 3'],['trail','off'],['case5','questrade'],['school','school'],['crew2','off'],['case3','sas','Top 3'],['panel','yorkace'],['city','off'],['case4','deca']]}
+ {r:'-1.2deg',dur:'38s',dir:'normal',f:[['duca1','duca','DUCA'],['duca4','duca'],['booth','ja-sales','JA'],['pin4','pin'],['pivot1','pivot','Pivot Labs'],['trail','off'],['case2','yorkace','Top 3'],['oweek','school'],['pin2','pin'],['case3','sas'],['cityv','day14'],['books','day21']]}
 ];
 let fnum=1,seed=3;
 document.getElementById('strips').innerHTML=ROLLS.map((ro,ri)=>{
  const frames=ro.f.map((x,j)=>{const lbl=x[2];const n=String(fnum++).padStart(2,'0')+'A';
-  return dup=>`<button class="frame" data-open="${x[1]}" ${dup?'tabindex="-1" aria-hidden="true"':`aria-label="Open ${esc((L[x[1]]||{title:'this day'}).title)}"`}><img src="img/t/${x[0]}.jpg" alt="" loading="eager" decoding="async"><span class="fn">&#9656; ${n}</span>${lbl?markSVG(seed+j*7+ri*13,(0.9+ri*.45+j*.05).toFixed(2))+`<span class="tape" style="--md:${(0.9+ri*.45).toFixed(2)}s">${esc(lbl)}</span>`:''}</button>`;});
+  return dup=>`<button class="frame" data-open="${x[1]}" ${dup?'tabindex="-1" aria-hidden="true"':`aria-label="Open ${esc((L[x[1]]||{title:'this day'}).title)}"`}><img src="img/t/${x[0]}.jpg" alt="" loading="${dup?'lazy':'eager'}" decoding="async"><span class="fn" aria-hidden="true">&#9656; ${n}</span>${lbl?markSVG(seed+j*7+ri*13,(0.9+ri*.45+j*.05).toFixed(2))+`<span class="tape" style="--md:${(0.9+ri*.45).toFixed(2)}s">${esc(lbl)}</span>`:''}</button>`;});
  return `<div class="roll" style="--r:${ro.r};--dur:${ro.dur};--dir:${ro.dir}"><div class="track">${frames.map(f=>f(false)).join('')}${frames.map(f=>f(true)).join('')}</div></div>`;
 }).join('');
 const NOW=['selling Market-Linked GICs at DUCA','running The Pivot Labs at York','advising a JA student company','consulting with 180 Degrees'];
@@ -751,7 +787,7 @@ const DAYS=[
 ];
 DAYS.forEach((x,i)=>{L['day'+(i+1)]={type:'day',n:i+1,img:x[0],title:x[1],short:x[2],kicker:x[3],line:x[4],layer:x[5],date:x[6],stamp:x[7],glyph:x[8]||'',cta:!!x[9],want:x[10]||'',photos:x[0]?[x[0]]:[]};});
 const chart=document.getElementById('chart');
-function dot(D){return D.img?`<img src="${I(D.img)}" alt="" loading="lazy">`:`<span class="q${D.cta?' cta':''}">${esc(D.glyph)}</span>`;}
+function dot(D){return D.img?`<img src="img/t/${D.img}.jpg" alt="" loading="lazy">`:`<span class="q${D.cta?' cta':''}">${esc(D.glyph)}</span>`;}
 function drawChart(){
  const N=DAYS.length,wrap=chart.parentElement,minW=N*104;
  chart.style.width=Math.max(wrap.clientWidth-2*parseFloat(getComputedStyle(wrap).paddingLeft),minW)+'px';
@@ -835,10 +871,10 @@ function render(id){
  const crumbs=`<a href="#/" data-close>Home</a>`+c.map((x,i)=>`<s>/</s>`+(i<c.length-1?`<a href="#/${x}" data-up="${x}">${esc(L[x].title)}</a>`:`<b>${esc(L[x].title)}</b>`)).join('');
  const ph=d.photos||[];
  let spread='';
- if(ph.length===1)spread=`<div class="spread rv" style="--d:3"><figure class="one"><img src="${I(ph[0])}" alt=""></figure></div>`;
- else if(ph.length>1)spread=`<div class="spread rv" style="--d:3"><figure class="big"><img src="${I(ph[0])}" alt=""></figure><figure class="sm"><img src="${I(ph[1])}" alt=""></figure>${ph[2]?`<figure class="sm"><img src="${I(ph[2])}" alt=""></figure>`:''}</div>`+(ph.length>1?`<div class="strip rv" style="--d:4">${ph.slice(1).map(p=>`<img src="${I(p)}" alt="" loading="lazy">`).join('')}</div>`:'');
+ if(ph.length===1)spread=`<div class="spread rv" style="--d:3"><figure class="one"><img src="${I(ph[0])}" alt="${esc(d.title)}, photo"></figure></div>`;
+ else if(ph.length>1)spread=`<div class="spread rv${ph.length===2?' two':''}" style="--d:3"><figure class="big"><img src="${I(ph[0])}" alt="${esc(d.title)}, photo 1"></figure><figure class="sm"><img src="${I(ph[1])}" alt="${esc(d.title)}, photo 2"></figure>${ph[2]?`<figure class="sm"><img src="${I(ph[2])}" alt="${esc(d.title)}, photo 3"></figure>`:''}</div>`+(ph.length>1?`<div class="strip rv" style="--d:4">${ph.slice(1).map(p=>`<img src="img/t/${p}.jpg" alt="" loading="lazy">`).join('')}</div>`:'');
  const stats=d.stats?`<div class="lstats rv" style="--d:5">${d.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:'';
- const body=`<div class="body rv" style="--d:6">${(d.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${(d.fill||[]).map(f=>`<div class="fill"><span class="mono">For Meesam to fill</span>${esc(f)}</div>`).join('')}</div>`;
+ const body=`<div class="body rv" style="--d:6">${(d.body||[]).map((p,i)=>`<p${i===0&&p.length>120?' class="dc"':''}>${esc(p)}</p>`).join('')}${(d.fill||[]).map(f=>`<div class="fill"><span class="mono">For Meesam to fill</span>${esc(f)}</div>`).join('')}</div>`;
  const kids=d.children?`<div class="deeper rv" style="--d:7"><span class="mono">Go a layer deeper</span><div class="cards">${d.children.map(x=>{const e=L[x];const ph=e.thumb||(e.photos&&e.photos[0]);return `<button data-open="${x}">${ph?`<img src="${I(ph)}" alt="" loading="lazy">`:`<span class="tcard" aria-hidden="true">${esc(e.title)}</span>`}<div class="c"><span class="mono">${esc(e.kicker)}</span><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></div></button>`}).join('')}</div></div>`:'';
  const said=d.said?`<figure class="said rv${d.saidLead?' lead':''}" style="--d:3"><span class="mono">In my words</span>${d.saidLead?'<blockquote>They say you learn from failure. If that&rsquo;s true, I must be a <em>genius.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,6 C20,2 45,9 65,5 S90,3 99,6"/></svg></em></blockquote>':''}<p>${esc(d.said[0])}</p><small>${esc(d.said[1])}</small></figure>`:'';
  const built=d.skills?`<div class="built rv" style="--d:6"><span class="mono">What it built</span>${d.skills.map(x=>`<span class="p">${esc(x)}</span>`).join('')}</div>`:'';
@@ -914,18 +950,18 @@ document.querySelectorAll('[data-q]').forEach(q=>{
 /* ================= v6: receipts ================= */
 {
  const R=[
-  ['0001','Selling',[['Market-Linked GICs sold','$350K+'],['target set','$15K',1],['JA sales, VP Sales year','+30%'],["Ontario's top Salesperson",'finalist'],['Members helped a month','200+']],'23X TARGET',['duca','ja-sales']],
-  ['0002','Running the numbers',[['JA profit margin, VP Finance','+25%'],['budget managed','$5K',1],['Return to shareholders','200%'],['Investments facilitated, DUCA','$8M+']],'IN THE BLACK',['ja-finance','duca']],
-  ['0003','Building from zero',[['Pinnacle volunteers','65+'],['raised for charity','$3,000+',1],['Pivot Labs founding team','10'],['Pivot Labs members','50+'],['Podcast listens, 5 episodes','500+']],'2 BUILT',['pin','pivot']],
-  ['0004','Cracking cases',[['York ACE Case Boss','Top 3'],['SAS Case Competition','Top 3'],['DECA Regionals','Top 5'],['Questrade challenge','1st'],['180DC clients advised','2']],'4 PLACED',['case','dc']],
-  ['0005','Teaching it',[['MLGIC training sessions, DUCA','ongoing'],['Kumon review accuracy','98%'],['JA company, now advising','1']],'PASSED ON',['duca','kumon','ja-advisor']],
-  ['0006','Fixing how work gets done',[['AI assistant, procedures covered','30+'],['search time','-40%',1],['hours saved a week','5'],['Orders handled a month','100+']],'TIME SAVED',['tf']]
+  ['0001','Selling',[['MLGICs sold','$350K+'],['Sales target','$15K'],['JA sales growth','+30%'],['Members helped / mo','200+']],'23X TARGET',['duca','ja-sales']],
+  ['0002','Running the numbers',[['JA profit margin','+25%'],['JA budget run','$5K'],['Shareholder return','200%'],['DUCA investments','$8M+']],'IN THE BLACK',['ja-finance','duca']],
+  ['0003','Building from zero',[['Pinnacle volunteers','65+'],['Raised for charity','$3,000+'],['Pivot Labs members','50+'],['Podcast listens','500+']],'2 BUILT',['pin','pivot']],
+  ['0004','Cracking cases',[['York ACE Case Boss','Top 3'],['SAS case comp','Top 3'],['DECA Regionals','Top 5'],['Questrade challenge','1st']],'4 PLACED',['case','dc']],
+  ['0005','Teaching it',[['MLGIC training, DUCA','ongoing'],['Kumon accuracy','98%'],['JA team advised','1']],'PASSED ON',['duca','kumon','ja-advisor']],
+  ['0006','Fixing how work gets done',[['AI procedures covered','30+'],['Search time','-40%'],['Hours saved / week','5'],['Orders / month','100+']],'TIME SAVED',['tf']]
  ];
  const bc=seed=>{let x=seed*9301+49297,out='';let pos=0;while(pos<100){x=(x*9301+49297)%233280;const w=1+(x%3);if((x>>3)%2)out+=`<rect x="${pos}" y="0" width="${w*.7}" height="34"/>`;pos+=w;}return `<svg class="bc" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true" fill="#1d1b18">${out}</svg>`;};
  const rots=['-1.2deg','.8deg','-.4deg','1.1deg','-.9deg','.5deg'];
  document.getElementById('rrow').innerHTML=R.map((r,i)=>`<article class="rc" style="--rot:${rots[i]};--i:${i}" aria-label="${esc(r[1])}">
-  <div class="st"><b>MEESAM &amp; CO.</b>TORONTO, ON</div><div class="sub">RECEIPT #${r[0]} · '21&ndash;'26</div><hr><div class="it"><span>1 &times; SKILL</span><b>${esc(r[1])}</b></div><hr>
-  ${r[2].map(l=>`<div class="li${l[2]?' ind':''}"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')}
+  <div class="st"><b>MEESAM &amp; CO.</b><span>#${r[0]}</span></div><hr><div class="it"><b>${esc(r[1])}</b></div><hr>
+  <div class="rows">${r[2].map(l=>`<span>${esc(l[0])}</span><b>${esc(l[1])}</b>`).join('')}</div><div class="grow"></div>
   <hr class="dbl"><div class="tot"><span>TOTAL</span><span>${esc(r[3])}</span></div>
   <div class="pf"><em>PROOF ON FILE</em>${r[4].map(k=>`<button data-open="${k}">${esc(L[k].title.replace('Junior Achievement','JA').replace('The Pinnacle Project','Pinnacle').replace('The Pivot Labs','Pivot Labs'))} &rarr;</button>`).join('')}</div>
   ${bc(i+3)}<div class="ty">THANK YOU · COME AGAIN</div></article>`).join('');
@@ -985,24 +1021,28 @@ else{
 
  function size(){
   rr.setSize(sc.clientWidth,sc.clientHeight,false);
-  cam.aspect=sc.clientWidth/sc.clientHeight;cam.fov=cam.aspect<.8?80:52;cam.position.y=cam.aspect<.8?.55:.25;cam.updateProjectionMatrix();
+  cam.aspect=sc.clientWidth/sc.clientHeight;cam.fov=cam.aspect<.8?80:52;cam.position.y=cam.aspect<.8?.2:.25;cam.updateProjectionMatrix();
  }
  new ResizeObserver(size).observe(document.body);size();
 
  const room=document.getElementById('room');
  let cur=0,drag=0,last=-1;
  function prog(){const r=room.getBoundingClientRect();const tot=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/tot));}
- function goTo(i){i=Math.max(0,Math.min(RING.length-1,i));const tot=room.offsetHeight-innerHeight;scrollTo({top:room.offsetTop+tot*(i/(RING.length-1)),behavior:reduce?'auto':'smooth'});}
+ let anim=0;function goTo(i){i=Math.max(0,Math.min(RING.length-1,i));const tot=room.offsetHeight-innerHeight,to=room.offsetTop+tot*(i/(RING.length-1)),from=scrollY;cancelAnimationFrame(anim);if(reduce||Math.abs(to-from)<2){scrollTo(0,to);return;}const t0=performance.now(),D=520;const st=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,from+(to-from)*e);if(k<1)anim=requestAnimationFrame(st);};anim=requestAnimationFrame(st);}
  document.getElementById('prev').onclick=()=>goTo(Math.round(cur)-1);
  document.getElementById('next').onclick=()=>goTo(Math.round(cur)+1);
  let px=null,py=null;
  const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
- sc.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;});
- sc.addEventListener('pointermove',e=>{if(px!==null)drag=(e.clientX-px)/innerWidth*-1.2;});
+ let ptype='mouse';
+ sc.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;ptype=e.pointerType;cancelAnimationFrame(anim);});
+ sc.addEventListener('pointermove',e=>{if(px!==null&&ptype==='mouse')drag=(e.clientX-px)/innerWidth*-1.2;});
  addEventListener('pointercancel',()=>{px=null;drag=0;});
+ let tx=null,ty=null,tt=0;
+ sc.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+ sc.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){if(performance.now()-tt<400)return;tt=performance.now();px=null;drag=0;goTo(Math.round(cur)+(dx<0?1:-1));}},{passive:true});
  addEventListener('pointerup',e=>{
-  if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;px=null;drag=0;
-  if(Math.abs(dx)>40){goTo(Math.round(cur)+(dx<0?1:-1));return;}
+  if(px===null)return;if(performance.now()-tt<400){px=null;drag=0;return;}const dx=e.clientX-px,dy=e.clientY-py;px=null;drag=0;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){tt=performance.now();goTo(Math.round(cur)+(dx<0?1:-1));return;}
   if(Math.abs(dx)<8&&Math.abs(dy)<8&&e.target===sc){
    const r=sc.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
    ray.setFromCamera(v2,cam);const h=ray.intersectObjects(hits)[0];if(h)go(h.object.userData.id);
