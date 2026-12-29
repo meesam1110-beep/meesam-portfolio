@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="Meesam Ali Merchant, a strip of film photos above his name">
 <meta name="twitter:image" content="https://meesam.ca/img/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e5262b'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
 <title>Meesam Ali Merchant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -475,6 +475,85 @@ body>nav.pad.paperbar .me i{background:#e5262b}
 .loc{text-wrap:balance}.yrsbtn .t{text-wrap:balance}.yrsbtn .t i{white-space:nowrap}
 .body p.dc::first-letter{margin:6px 6px 0 0}
 #layer img[src$="/sims.jpg"],#layer img[src$="/telus1.jpg"]{object-fit:contain;object-position:50% 0;background:#111113}
+
+/* v9: fast lane */
+.fastbtn{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:#08090b;border:1px solid #08090b;border-radius:999px;padding:10px 16px 10px 12px;color:#f1ede6;font:inherit;font-size:var(--t2);cursor:pointer;transition:border-color .25s,background .25s}
+.fastbtn i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #e5262b88;animation:fpulse 2.4s ease-out infinite}
+.fastbtn .mono{color:#a8a39a;font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase}
+.fastbtn b{font-weight:600}
+.fastbtn:hover{border-color:var(--red);background:#16181c}
+@keyframes fpulse{0%{box-shadow:0 0 0 0 #e5262b88}70%{box-shadow:0 0 0 8px #e5262b00}100%{box-shadow:0 0 0 0 #e5262b00}}
+@media (prefers-reduced-motion:reduce){.fastbtn i{animation:none}}
+.fast{max-width:980px;margin:0 auto;padding-top:24px;padding-bottom:64px}
+.fast .k{color:var(--mut)}
+.fast h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:var(--t6);line-height:.95;margin:8px 0 16px;letter-spacing:-.01em}
+.fast h1 i{color:var(--mut)}
+.fast .pitch{font-size:var(--t3);line-height:1.5;max-width:40ch;color:var(--ink)}
+.fast .lab{display:flex;justify-content:space-between;align-items:baseline;margin:36px 0 12px;color:var(--mut);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase}
+.fast .lab em{font-style:normal;color:var(--red)}
+.fnow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fnow button{position:relative;text-align:left;background:#121418;border:1px solid var(--line);border-radius:4px;padding:14px 14px 16px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.fnow button:hover{border-color:#f1ede655;transform:translateY(-2px)}
+.fnow .mono{display:block;color:var(--dim);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.fnow b{display:block;font-size:var(--t3);font-weight:600;line-height:1.2}
+.fnow small{display:block;color:var(--mut);font-size:var(--t2);margin-top:4px}
+.fnums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.fnums button{position:relative;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 14px 20px 0;color:var(--ink);font:inherit;cursor:pointer}
+.fnums button:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.fnums button:last-child:nth-child(odd){grid-column:1/-1}
+.fnums .n{position:relative;display:inline-block;font-family:'Instrument Serif',serif;font-size:var(--t5);line-height:1}
+.fnums .n .mark{position:absolute;left:-14%;top:-22%;width:128%;height:144%;pointer-events:none}
+.fnums .w{display:block;color:var(--mut);font-size:var(--t2);line-height:1.4;margin-top:6px}
+.fnums .src{display:block;color:var(--dim);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.fnums button:hover .src{color:var(--red)}
+.fcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.fcta a{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid #f1ede644;color:var(--ink);text-decoration:none;font-size:var(--t2);font-weight:600}
+.fcta a.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fcta a:hover{border-color:var(--red)}
+.fast .foot{margin-top:28px;color:var(--dim);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase}
+.fast .foot button{background:none;border:0;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+@media (min-width:800px){.fnow{grid-template-columns:repeat(4,minmax(0,1fr))}.fnums{grid-template-columns:repeat(3,minmax(0,1fr))}.fnums button:nth-child(even){padding-left:0;border-left:0}.fnums button:not(:nth-child(3n+1)){padding-left:16px;border-left:1px solid var(--line)}.fnums button:last-child:nth-child(odd){grid-column:auto}}
+/* v9: Roll 06 */
+#dt{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.dtcard{display:grid;gap:20px;margin-top:24px;color:var(--ink);text-decoration:none}
+.dtframe{display:flex;flex-direction:column;background:#0c0d10;border:1px solid var(--line);padding:0 10px;transform:rotate(-1.2deg);transition:transform .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 18px 40px #0008}
+.dtframe img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:2px}
+.dtframe .perf{height:18px;background:radial-gradient(circle at 50% 50%,#08090b 0 3px,transparent 3.5px) 0 50%/18px 10px repeat-x,linear-gradient(#0c0d10,#0c0d10);opacity:1}
+.dtframe .perf{background:repeating-linear-gradient(90deg,transparent 0 6px,#2a2d33 6px 14px,transparent 14px 20px) 0 50%/100% 8px no-repeat}
+.dtcard:hover .dtframe{transform:rotate(0) translateY(-4px)}
+.dtside{display:flex;flex-direction:column;gap:16px}
+.dtacts{display:flex;flex-wrap:wrap;gap:6px}
+.dtacts span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.dtacts b{color:var(--amber);margin-right:6px;font-weight:600}
+.dtline{font-size:var(--t3);line-height:1.5;color:var(--mut);max-width:46ch}
+.dtside .open{align-self:flex-start}
+@media (min-width:800px){.dtcard{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:48px}}
+/* v9: how it worked */
+.how{margin:32px 0 8px}
+.how>.mono{display:block;color:var(--mut);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:h}
+.how li{position:relative;background:#121418;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:4px;padding:16px 16px 18px 16px}
+.how li:last-child{border-left-color:var(--red)}
+.how li .mono{display:block;color:var(--dim);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.how li b{display:block;font-size:var(--t3);font-weight:600;margin-bottom:4px}
+.how li p{margin:0;color:var(--mut);font-size:var(--t2);line-height:1.5}
+@media (min-width:800px){.how ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.beats{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.beats li{border-bottom:1px solid var(--line)}
+.beats button{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start;width:100%;text-align:left;background:none;border:0;padding:20px 0;color:var(--ink);font:inherit;cursor:pointer}
+.beats .ph{position:relative;display:block;width:88px;height:108px;background:#0c0d10;padding:6px;border:1px solid var(--line);transform:rotate(-1.5deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.beats li:nth-child(even) .ph{transform:rotate(1.5deg)}
+.beats .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.beats .fn{position:absolute;left:8px;bottom:-16px;font-size:10px;color:var(--amber);letter-spacing:.06em}
+.beats .tx{display:flex;flex-direction:column;gap:6px}
+.beats .tx>.mono{color:var(--dim);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase}
+.beats .say{font-size:var(--t3);line-height:1.5;color:var(--ink)}
+.beats .say em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,#e5262b55 62%)}
+.beats .go{color:var(--mut);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.beats button:hover .ph{transform:rotate(0) scale(1.04)}
+.beats button:hover .go{color:var(--red)}
+@media (min-width:800px){.beats button{grid-template-columns:120px minmax(0,1fr);gap:28px;padding:26px 0}.beats .ph{width:120px;height:146px}.beats .say{font-size:var(--t4);line-height:1.3;font-family:'Instrument Serif',serif}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STLDJVVQ4V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-STLDJVVQ4V');</script>
@@ -496,6 +575,7 @@ body>nav.pad.paperbar .me i{background:#e5262b}
     <div class="now"><span class="mono">Now</span><span class="typed" id="typed" aria-live="off"></span></div>
     <h1 class="name"><span class="l1 split">Meesam</span><span class="l2wrap"><span class="l2 split">Ali Merchant</span><svg class="ul" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,7 C18,3.5 42,8.5 60,5.5 S88,3 99,6"/></svg></span></h1>
     <div class="meta"><span class="mono loc">Schulich BBA '29 · Finance, consulting, AI</span><span class="mono vis" id="vis" hidden><i></i><b id="visn"></b> all-time visitors</span><span class="hint mono"><b></b>Tap any frame. Everything opens.</span></div>
+    <button class="fastbtn" data-open="fast"><i aria-hidden="true"></i><span class="mono">In a hurry?</span> <b>The 30-second version</b> <span aria-hidden="true">&rarr;</span></button>
   </div>
   <div id="dark"></div>
 </header>
@@ -527,6 +607,19 @@ body>nav.pad.paperbar .me i{background:#e5262b}
 <section id="yrs" class="pad" aria-label="Over the years">
   <span class="rollno">Roll 05 · Then to now</span>
   <button class="yrsbtn" data-open="years"><span class="fan" aria-hidden="true"><img src="img/t/s01.jpg" alt=""><img src="img/t/s06.jpg" alt=""><img src="img/t/n_2850.jpg" alt=""></span><span class="t">Meesam, <i>over the years</i></span><span class="mono"><b>Then to now</b> · tap to open &rarr;</span></button>
+</section>
+
+<section id="dt" class="pad" aria-label="Dollar Trail">
+  <div class="sprk" aria-hidden="true"></div>
+  <div class="sechead"><h2><span class="rollno">Roll 06 · Side project</span>Dollar <i>Trail.</i></h2><div class="tick mono"><b><em>&#9650;</em>A daily game</b><span>One thing you buy, every day. About 3 minutes.</span></div></div>
+  <a class="dtcard" href="dollar-trail/" target="_blank" rel="noopener">
+    <span class="dtframe"><span class="perf" aria-hidden="true"></span><img src="img/t/dtrail.jpg" srcset="img/t/dtrail.jpg 600w, img/dtrail.jpg 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Dollar Trail: where your money goes, one price a day" loading="lazy"><span class="perf" aria-hidden="true"></span></span>
+    <span class="dtside">
+      <span class="dtacts mono"><span><b>01</b>Rank who gets paid</span><span><b>02</b>Size a slice</span><span><b>03</b>Pull the lever</span></span>
+      <span class="dtline">Built with a team of AI agents I directed: research, design, code and a round of audits on every day&rsquo;s puzzle.</span>
+      <span class="open">Play today&rsquo;s trail <span aria-hidden="true">&rarr;</span></span>
+    </span>
+  </a>
 </section>
 
 <section class="qband pad paper" aria-label="The line I live by">
@@ -678,6 +771,7 @@ const L={
   ledger:[['Role','Business Operations Intern'],['Where','Tech Factory, Toronto'],['When','May to Sep 2025'],['Built','An AI assistant']],
   lede:'I built an AI assistant for <em>30+</em> internal procedures. People stopped hunting for answers and saved 5 hours a week.',
   photos:['tfdev'],
+  how:[['Before','The hunt','Answers to 30+ internal procedures were scattered, so people spent time hunting for them.'],['What I built','An AI assistant','One place to ask about any of those procedures and get the answer back.'],['After','The payoff','40% less time finding procedures, 5 hours saved every week, and 5 new hires onboarded with it.']],
   stats:[['40%','Less time spent finding procedures'],['5 hrs','Saved every week'],['100+','Customer orders coordinated a month'],['5','New hires onboarded with it']],
   body:['I also ran order execution, pricing conversations, refunds and issue resolution for 100+ orders a month, and handled the cash side of the counter.'],
   fill:['Add a screenshot of the assistant, or a photo from Tech Factory.']},
@@ -864,9 +958,28 @@ function renderYears(){
  {const fr=layer.querySelector('.yframe');let sx=null;fr.addEventListener('pointerdown',e=>{sx=e.clientX;});fr.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){stop();set(+r.value+(dx<0?1:-1));}});fr.style.touchAction='pan-y';}
  stop(); if(!reduce){let k=0;setTimeout(()=>{if(openId!=='years')return;yTimer=setInterval(()=>{if(openId!=='years'){stop();return;}k++;set(k);if(k>=YRS.length-1)stop();},700);},900);}
 }
+
+L.fast={type:'fast',title:'The 30-second version',kicker:'In a hurry?',sub:''};
+const FBEATS=[
+ ['n_us','Who I am','I&rsquo;m Meesam, a second-year BBA student at the Schulich School of Business in Toronto. I&rsquo;m into finance, consulting and AI.','school','My school'],
+ ['duca2','What I do now','At DUCA I sell Market-Linked GICs and train my department to sell them better. On the side, I consult with 180 Degrees and coach a Junior Achievement student company.','duca','DUCA'],
+ ['pivot1','What I build','I like starting things. The Pinnacle Project in 2021, The Pivot Labs at York in 2026, and an AI assistant at Tech Factory that saved the team <em>5 hours</em> a week.','pivot','The Pivot Labs'],
+ ['case2','How I think','Give me a case, a team and a deadline. In fall 2025 that turned into <em>two top-3 finishes</em> at Schulich case competitions.','case','Competitions']];
+function renderFast(){
+ layer.innerHTML=`<div class="lbar pad"><div class="crumbs mono"><a href="#/" data-close>Home</a><s>/</s><b>30 seconds</b></div><button class="circ" data-close aria-label="Close">&times;</button></div>
+ <div class="fast pad">
+  <p class="k mono rv" style="--d:0">In a hurry? · The 30-second version</p>
+  <h1 id="lt" tabindex="-1" class="rv" style="--d:1">Meesam, <i>in four frames.</i></h1>
+  <ol class="beats">${FBEATS.map((b,i)=>`<li class="rv" style="--d:${2+i}"><button data-open="${b[3]}" aria-label="${esc(b[1])}: open ${esc(b[4])}"><span class="ph"><img src="img/t/${b[0]}.jpg" alt="" loading="lazy"><span class="fn mono">${pad2(i+1)}A</span></span><span class="tx"><span class="mono">${pad2(i+1)} · ${esc(b[1])}</span><span class="say">${b[2]}</span><span class="go mono">See ${esc(b[4])} &rarr;</span></span></button></li>`).join('')}</ol>
+  <div class="fcta rv" style="--d:6"><a class="p" href="https://calendly.com/meesam1110/coffee-chat-with-meesam" target="_blank" rel="noopener">Book a chat <span aria-hidden="true">&rarr;</span></a><a href="mailto:meesam1110@gmail.com">Email me</a><a href="https://www.linkedin.com/in/meesam-ali-merchant/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&nearr;</span></a></div>
+  <p class="foot mono rv" style="--d:7">Got more time? <button data-close>Take the full tour</button></p>
+ </div>`;
+ layer.scrollTop=0;
+}
 function render(id){
  if(L[id].type==='day')return renderDay(id);
  if(L[id].type==='years')return renderYears();
+ if(L[id].type==='fast')return renderFast();
  const d=L[id], c=chain(id), depth=c.length;
  const crumbs=`<a href="#/" data-close>Home</a>`+c.map((x,i)=>`<s>/</s>`+(i<c.length-1?`<a href="#/${x}" data-up="${x}">${esc(L[x].title)}</a>`:`<b>${esc(L[x].title)}</b>`)).join('');
  const ph=d.photos||[];
@@ -877,6 +990,7 @@ function render(id){
  const body=`<div class="body rv" style="--d:6">${(d.body||[]).map((p,i)=>`<p${i===0&&p.length>120?' class="dc"':''}>${esc(p)}</p>`).join('')}${(d.fill||[]).map(f=>`<div class="fill"><span class="mono">For Meesam to fill</span>${esc(f)}</div>`).join('')}</div>`;
  const kids=d.children?`<div class="deeper rv" style="--d:7"><span class="mono">Go a layer deeper</span><div class="cards">${d.children.map(x=>{const e=L[x];const ph=e.thumb||(e.photos&&e.photos[0]);return `<button data-open="${x}">${ph?`<img src="${I(ph)}" alt="" loading="lazy">`:`<span class="tcard" aria-hidden="true">${esc(e.title)}</span>`}<div class="c"><span class="mono">${esc(e.kicker)}</span><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></div></button>`}).join('')}</div></div>`:'';
  const said=d.said?`<figure class="said rv${d.saidLead?' lead':''}" style="--d:3"><span class="mono">In my words</span>${d.saidLead?'<blockquote>They say you learn from failure. If that&rsquo;s true, I must be a <em>genius.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,6 C20,2 45,9 65,5 S90,3 99,6"/></svg></em></blockquote>':''}<p>${esc(d.said[0])}</p><small>${esc(d.said[1])}</small></figure>`:'';
+ const how=d.how?`<div class="how rv" style="--d:5"><span class="mono">How it worked</span><ol>${d.how.map(h=>`<li><span class="mono">${esc(h[0])}</span><b>${esc(h[1])}</b><p>${esc(h[2])}</p></li>`).join('')}</ol></div>`:'';
  const built=d.skills?`<div class="built rv" style="--d:6"><span class="mono">What it built</span>${d.skills.map(x=>`<span class="p">${esc(x)}</span>`).join('')}</div>`:'';
  const links=(d.links&&d.links.length)?`<div class="out rv" style="--d:8"><span class="mono">Elsewhere</span>${d.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} <span aria-hidden="true">&nearr;</span></a>`).join('')}</div>`:'';
  // next: sibling in parent's children, else next ring chapter
@@ -889,7 +1003,7 @@ function render(id){
  <div class="lwrap pad"><div class="lhead"><p class="k mono rv" style="--d:0">${esc(d.kicker)}</p><h1 id="lt" tabindex="-1" class="rv" style="--d:1">${esc(d.title)}<i>${esc(d.sub)}</i></h1>
  <div class="ledger rv" style="--d:2">${d.ledger.map(x=>`<div><span class="mono">${esc(x[0])}</span><span>${esc(x[1])}</span></div>`).join('')}</div>
  <p class="lede rv" style="--d:2">${d.lede}</p>${said}</div>
- ${spread}<div class="cols${d.stats?'':' solo'}">${stats}${body}</div>${built}${kids}${links}
+ ${spread}<div class="cols${d.stats?'':' solo'}">${stats}${body}</div>${how}${built}${kids}${links}
  <button class="nextch" ${nx===d.parent?'data-up':'data-open'}="${nx}"><span class="mono">${nxl}</span><b>${esc(L[nx].title)}</b></button></div>`;
  layer.scrollTop=0;
 }
