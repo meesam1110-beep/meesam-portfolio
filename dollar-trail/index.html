@@ -40,6 +40,7 @@ html{background:#fff;color-scheme:light}body{font:400 16px/1.45 var(--sans);colo
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 a{color:inherit}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .view{display:none;min-height:100vh;min-height:100svh}.view.on{display:block}
 .col{max-width:480px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -50,7 +51,7 @@ a{color:inherit}
 .splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 24px}
 .icon{width:64px;height:64px}
 .splash h1{font:400 44px/1 var(--serif);letter-spacing:-.01em;margin-top:16px}
-.splash .lede{font:400 22px/1.3 var(--sans);margin-top:12px;max-width:17em}
+.splash .lede{font:400 22px/1.3 var(--sans);margin-top:12px;max-width:17em;text-wrap:balance}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-width:160px;min-height:48px;padding:0 28px;border-radius:999px;font:600 16px var(--sans);background:var(--ink);color:#fff;transition:transform .1s}
 .pill:active{transform:scale(.97)}
 .pill.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -860,7 +861,8 @@ function applyHint(stage){const bd=band(),R=hintFor(stage);
   const a=fmtG(S.lo),b=fmtG(S.hi);
   const x={t:'h',s:stage,txt:stage===2?`Hint: it’s between ${a} and ${b}.`:stage===4?`Closer: between ${a} and ${b}.`:`Last guess. Anything from ${a} to ${b} wins.`};
   S.glog.push(x);$('rows').appendChild(rowEl(x,false));return x.txt}
-function bringUp(el){try{if(!el)return;const r=el.getBoundingClientRect(),vh=window.innerHeight||0;if(vh&&r.bottom>vh)window.scrollBy(0,Math.ceil(r.bottom-vh)+8)}catch(e){}}
+/* keep the newest guess in view: on short screens the sticky keypad covers the bottom, so measure to its top edge */
+function bringUp(el){try{if(!el)return;const r=el.getBoundingClientRect(),vh=window.innerHeight||0,pad=document.querySelector('#act2 .pad'),lim=pad&&!pad.contains(el)&&el.closest('#act2')?Math.min(vh,pad.getBoundingClientRect().top):vh;if(vh&&r.bottom>lim)window.scrollBy(0,Math.ceil(r.bottom-lim)+8)}catch(e){}}
 function guess(){
   const g=typedVal();if(g==null)return;
   if(g>cur.price+1e-9){over();shakeDisp();return}
