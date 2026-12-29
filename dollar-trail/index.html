@@ -44,6 +44,9 @@ a{color:inherit}
 /* tabular figures give this font's full stop and comma a full-width box: keep them to number columns, not sentences */
 .receipt .more,.receipt .src,.rc-item span,.rest span:first-child,.math span{font-variant-numeric:normal}
 .res:focus{outline:none}
+.math b,.rc-item b{flex-shrink:0}
+.top h2{white-space:nowrap}
+@media (max-width:360px){.top h2{font-size:18px}.top .ic{width:40px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .view{display:none;min-height:100vh;min-height:100svh}.view.on{display:block}
 .col{max-width:480px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
