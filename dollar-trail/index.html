@@ -519,7 +519,8 @@ body.locked{overflow:hidden}
 (()=>{
 /* config: set these at launch */
 const LAUNCH=[2027,0,1];      // go-live date: year, month (0-11), day
-const PREVIEW=true;             // true: every day playable from Play past days. false at launch: past days only
+/* sneak peek: before the launch day every puzzle is open; from launch day on, only today and past days */
+function PREVIEW_ON(){return dayNo()<0}
 const SITE_URL='https://meesam.ca/dollar-trail/';              // public address, added to the share text. At launch also check og:url and og:image in <head>
 
 const P=JSON.parse(document.getElementById('data').textContent);
@@ -535,6 +536,8 @@ const store={
   set(k,v){const s=JSON.stringify(v);try{localStorage.setItem('dt:'+k,s);delete mem[k]}catch(e){mem[k]=s;storeFail()}},
   del(k){try{localStorage.removeItem('dt:'+k);delete mem[k]}catch(e){mem[k]=undefined;storeFail()}}};
 let booted=false;
+/* launch day: clear sneak-peek scores and progress once, so everyone starts the real season fresh */
+try{if(dayNo()>=0&&!store.get('live1',false)){store.del('res');P.forEach(q=>store.del('prog:'+q.id));store.del('shields');store.set('live1',true)}}catch(e){}
 try{localStorage.setItem('dt:probe','1');localStorage.removeItem('dt:probe')}catch(e){storeOk=false}
 const mq=q=>!!(window.matchMedia&&window.matchMedia(q).matches);
 const now=()=>window.performance&&performance.now?performance.now():Date.now();
@@ -582,7 +585,7 @@ function launch(){return new Date(LAUNCH[0],LAUNCH[1],LAUNCH[2])}
 function launchDay(){return launch().toLocaleDateString('en-CA',{month:'long',day:'numeric'})}
 function dayNo(){const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-launch())/864e5)}
 function todayIdx(){return Math.max(0,Math.min(P.length-1,dayNo()))}
-function outOfDays(){return !PREVIEW&&dayNo()>=P.length}
+function outOfDays(){return !PREVIEW_ON()&&dayNo()>=P.length}
 function dateFor(i,long){const d=launch();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA',long?{weekday:'long',month:'long',day:'numeric',year:'numeric'}:{month:'short',day:'numeric',year:'numeric'})}
 function rng(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
 function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||2400)}
@@ -1009,7 +1012,7 @@ function renderResult(p,r,fresh){
   $('resTop').innerHTML=`<div class="praise">${praise(sc)}</div><div class="big" aria-label="Score ${sc} out of 100">${sc}<small>/100</small></div><div class="title-line">${esc(rankFor(dailyDays()).r[0])}</div><div class="streak">${sk>0?`${sk}-day streak`:dayNo()<0?`Streaks start ${launchDay()}`:'Start a streak tomorrow'}</div>${fresh&&r.pb?'<div class="stamp">New personal best</div>':''}
     <p class="wow" id="wow"></p>
     <div><button class="pill" id="copy">Share</button></div>
-    ${dayNo()>=0&&(!PREVIEW||p.n-1===todayIdx())?`<div class="next">Next one in <b id="cd"></b></div>`:''}${p.n-1===dayNo()&&teaseFor(dayNo())?`<div class="tease">Tomorrow: ${esc(teaseFor(dayNo()))}.</div>`:''}`;
+    ${dayNo()>=0&&(!PREVIEW_ON()||p.n-1===todayIdx())?`<div class="next">Next one in <b id="cd"></b></div>`:''}${p.n-1===dayNo()&&teaseFor(dayNo())?`<div class="tease">Tomorrow: ${esc(teaseFor(dayNo()))}.</div>`:''}`;
   $('wow').textContent=p.wow||'';
   const pct=v=>(Math.max(0,Number(v)||0)/tot*100).toFixed(2);
   const bars=p.slices.map((s,k)=>`<i style="width:${pct(s.amt)}%;background:${COLORS[k]}"></i>`).join('')+(p.rest>0?`<i style="width:${pct(p.rest)}%;background:#e2e2dd"></i>`:'');
@@ -1084,7 +1087,7 @@ function renderHome(){
 const SH_FILL='<svg class="sh" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 .6 9.4 2.2v3.6c0 2.8-1.9 4.8-4.4 5.6C2.5 10.6.6 8.6.6 5.8V2.2z" fill="currentColor"/></svg>';
 const SH_LINE='<svg class="sh" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1.2 8.8 2.6v3.2c0 2.4-1.6 4.2-3.8 5C2.8 10 1.2 8.2 1.2 5.8V2.6z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 function openPast(){
-  const res=store.get('res',{}),t=todayIdx(),dn=dayNo(),isOpen=k=>PREVIEW||k<=dn;
+  const res=store.get('res',{}),t=todayIdx(),dn=dayNo(),isOpen=k=>PREVIEW_ON()||k<=dn;
   const A=$('arch');A.innerHTML='';let played=0,openCount=0,sum=0;
   const add=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;A.appendChild(e);return e};
   P.forEach((q,k)=>{
@@ -1104,7 +1107,7 @@ function openPast(){
       if(canShield(k)){openShield(k);return}
       closeSheets();fromArchive=k!==t;startPuzzle(k)};
   });
-  const base=PREVIEW?'Preview: every puzzle is open so you can try them all.':'Play any day you missed. Only today counts toward your streak, unless you use a shield.';
+  const base=PREVIEW_ON()?`Sneak peek: every puzzle is open until ${launchDay()}. Then one unlocks each day, and sneak-peek scores clear.`:'Play any day you missed. Only today counts toward your streak, unless you use a shield.';
   $('pastNote').textContent=base+` ${played} of ${openCount} played${played?`, average ${Math.round(sum/played)}`:''}.`;
   openSheet('sPast');
   const tc=A.querySelector('.today');if(tc)try{tc.scrollIntoView({block:'nearest'})}catch(e){}
