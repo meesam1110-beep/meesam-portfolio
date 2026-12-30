@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;outline:2px solid red;position:absolute;top:0;left:0;background:#fff}#out{position:absolute;left:460px;top:0;white-space:pre}</style></head><body><div id="out">running…</div>
+<script>
+const qs=new URLSearchParams(location.search);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let F;const W=()=>F.contentWindow,D=()=>F.contentDocument;
+function mk(w,h){if(F)F.remove();F=document.createElement('iframe');F.style.width=w+'px';F.style.height=h+'px';F.src='/dollar-trail/?v='+Date.now();document.body.appendChild(F);return new Promise(r=>F.onload=r)}
+function resetLS(){Object.keys(localStorage).filter(k=>k.startsWith('dt:')).forEach(k=>localStorage.removeItem(k));localStorage.setItem('dt:sound','false');localStorage.setItem('dt:hint:drag','true')}
+async function solve(L,want){const d=D();for(let pos=0;pos<want.length;pos++){const t=[...d.querySelectorAll(L+' .tile')];const c=t.map(x=>x.querySelector('.w').textContent);const j=c.indexOf(want[pos]);if(j!==pos){t[pos].click();await sleep(50);[...d.querySelectorAll(L+' .tile')][j].click();await sleep(200)}}}
+async function type(v,wh){const d=D();const s=wh?String(Math.round(v)):v.toFixed(2).replace(/\.00$/,'');for(const ch of s){[...d.querySelectorAll('#keys button')].find(x=>x.textContent===ch).click();await sleep(25)}d.querySelector('#keys .go').click();await sleep(600)}
+const R=e=>e.getBoundingClientRect();
+function fit(a){const d=D(),w=W();w.scrollTo(0,0);if(a==='a2')return {ok:R(d.querySelector('#ask2')).bottom<=R(d.querySelector('.pad')).top+1,ov:d.documentElement.scrollWidth>w.innerWidth+1};
+ const t=[...d.querySelectorAll((a==='a1'?'#ladder':'#levers')+' .tile')],ac=d.querySelector('#'+(a==='a1'?'act1':'act3')+' .actions');return {ok:R(t[t.length-1]).bottom<=R(ac).top+1,gap:Math.round(R(ac).top-R(t[t.length-1]).bottom),ov:d.documentElement.scrollWidth>w.innerWidth+1}}
+async function day(k,stop){const d=D(),P=JSON.parse(d.getElementById('data').textContent),p=P[k];d.getElementById('pastBtn').click();await sleep(300);d.querySelectorAll('#arch button')[k].click();await sleep(800);
+ const a1=fit('a1');if(stop==='a1')return;await solve('#ladder',p.slices.map(s=>s.who));d.getElementById('check').click();await sleep(3200);const a2=fit('a2');if(stop==='a2')return;
+ await type(p.slices[p.ask].amt,p.price>=100);d.getElementById('toAct3').click();await sleep(600);const a3=fit('a3');if(stop==='a3')return;d.getElementById('back').click();await sleep(300);return {n:p.n,a1,a2,a3}}
+(async()=>{const out=document.getElementById('out');
+ if(qs.get('k')){resetLS();await mk(+qs.get('w'),+qs.get('h'));await sleep(1000);await day(+qs.get('k'),qs.get('stop')||'a1');out.textContent='shown';return}
+ const sizes=(qs.get('sizes')||'320x480,375x548,375x667,390x664,402x750,440x780,430x932').split(',').map(s=>s.split('x').map(Number));let txt='';
+ for(const [w,h] of sizes){resetLS();await mk(w,h);await sleep(1000);const P=JSON.parse(D().getElementById('data').textContent);let bad=[],gaps=[];
+  for(let k=0;k<P.length;k++){try{const r=await day(k);gaps.push(r.a1.gap);if(!r.a1.ok||!r.a2.ok||!r.a3.ok||r.a1.ov||r.a3.ov)bad.push('#'+r.n+JSON.stringify(r))}catch(e){bad.push('#'+(k+1)+' ERR '+e)}}
+  txt+=`${w}x${h}: ${bad.length?'PROBLEMS '+bad.join(' | '):'all '+P.length+' fit'}; tightest rank gap ${Math.min(...gaps)}px\n`;out.textContent=txt+'…'}
+ out.textContent=txt+'DONE';resetLS()})();
+</script></body></html>
