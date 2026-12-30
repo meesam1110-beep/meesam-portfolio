@@ -551,7 +551,7 @@ const ICONS={"E1": "<svg viewBox=\"0 0 96 96\" aria-hidden=\"true\" focusable=\"
 
 const $=id=>document.getElementById(id);
 const COLORS=['#121212','#4a4a45','#7a7a74','#a5a59f','#c9c9c3'];
-const RANKS=[['Analyst',0],['Associate',3],['Consultant',7],['Manager',14],['Principal',30],['Partner',60]];
+const RANKS=[['Analyst',0],['Associate',60],['Managing Director',80],['Partner',95]];   // title comes from the score you got
 /* storage: localStorage, with an in-memory copy for any key the browser refuses to save (private modes, blocked storage, full quota) */
 const mem=Object.create(null);let storeOk=true,storeWarned=false;
 function warnStore(){if(storeWarned)return;storeWarned=true;toast('Progress won’t save in this browser',3200)}
@@ -994,7 +994,7 @@ function scoreOf(r){return parts(r).reduce((a,b)=>a+b,0)}
 function praise(s){return s>=95?'Brilliant':s>=80?'Sharp':s>=65?'Solid':s>=50?'Not bad':'You got there'}
 function dailyDays(){const res=store.get('res',{});return Object.values(res).filter(counts).length}
 function streakNow(){const res=store.get('res',{});const t=todayIdx();let n=0;for(let i=t;i>=0;i--){const r=res[P[i].id];if(counts(r))n++;else if(i===t)continue;else break}return n}
-function rankFor(days){let r=RANKS[0],nx=RANKS[1];RANKS.forEach((x,k)=>{if(days>=x[1]){r=x;nx=RANKS[k+1]||null}});return{r,nx}}
+function rankFor(score){let r=RANKS[0],nx=RANKS[1];RANKS.forEach((x,k)=>{if(score>=x[1]){r=x;nx=RANKS[k+1]||null}});return{r,nx}}
 function finish(){
   if(!S||S.done||!lsolved())return;const res=store.get('res',{});
   const lc=S.lrev?4:Math.max(1,Math.min(3,S.lchecks));
@@ -1019,7 +1019,7 @@ function shareText(p,r){
   /* each act's last line is labelled, so the grid reads without a key */
   const rows=(Array.isArray(r.rows)?r.rows:[]).map(String),lab=(s,l)=>s?`${s} ${l}`:l;
   const rank=rows.length?rows.slice(0,-1).concat(lab(rows[rows.length-1],'Rank')).join('\n'):'Rank';
-  return `Dollar Trail #${p.n}: ${scoreOf(r)}/100\n${rank}\n${lab((Array.isArray(r.g)?r.g:[]).map(sq).join(''),'Size')}\n${lab(last,'Lever')}${url}`;
+  return `Dollar Trail #${p.n}: ${scoreOf(r)}/100, ${rankFor(scoreOf(r)).r[0]}\n${rank}\n${lab((Array.isArray(r.g)?r.g:[]).map(sq).join(''),'Size')}\n${lab(last,'Lever')}${url}`;
 }
 async function copyText(t){
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
@@ -1034,7 +1034,7 @@ function setRc(open,anim,scroll){const R=$('receipt'),b=$('openRc');R.hidden=!op
 $('openRc').onclick=()=>{play('tap');if($('receipt').hidden){const anim=rcFresh&&!rcPlayed;rcPlayed=true;setRc(true,anim,true)}else setRc(false)};
 function renderResult(p,r,fresh){
   cur=p;const sc=scoreOf(r),tot=p.price,sk=streakNow();
-  $('resTop').innerHTML=`<div class="praise">${praise(sc)}</div><div class="big" role="img" aria-label="Score ${sc} out of 100">${sc}<small>/100</small></div><div class="title-line">${esc(rankFor(dailyDays()).r[0])}</div><div class="streak">${sk>0?`${sk}-day streak`:dayNo()<0?`Streaks start ${launchDay()}`:'Start a streak tomorrow'}</div>${fresh&&r.pb?'<div class="stamp">New personal best</div>':''}
+  $('resTop').innerHTML=`<div class="praise">${praise(sc)}</div><div class="big" role="img" aria-label="Score ${sc} out of 100">${sc}<small>/100</small></div><div class="title-line">${esc(rankFor(sc).r[0])}</div><div class="streak">${sk>0?`${sk}-day streak`:dayNo()<0?`Streaks start ${launchDay()}`:'Start a streak tomorrow'}</div>${fresh&&r.pb?'<div class="stamp">New personal best</div>':''}
     <p class="wow" id="wow"></p>
     <div><button class="pill" id="copy">Share</button></div>
     ${dayNo()>=0&&(!PREVIEW_ON()||p.n-1===todayIdx())?`<div class="next">Next one in <b id="cd"></b></div>`:''}${p.n-1===dayNo()&&teaseFor(dayNo())?`<div class="tease">Tomorrow: ${esc(teaseFor(dayNo()))}.</div>`:''}`;
@@ -1149,10 +1149,10 @@ function openStats(){
   const L=results(),res=store.get('res',{}),tp=P[todayIdx()],tr=!outOfDays()&&res[tp.id];
   const avg=L.length?Math.round(L.reduce((a,x)=>a+x.s,0)/L.length):0;
   const cells=[[L.length,'Played'],[avg,'Avg score'],[streakNow(),'Streak'],[bestRun(),'Best streak']];
-  const days=dailyDays(),{r:rk,nx}=rankFor(days);
-  const punch=nx?Array.from({length:nx[1]-rk[1]},(_,i)=>`<i class="${i<days-rk[1]?'on':''}"></i>`).join(''):'';
+  const best=L.length?Math.max(...L.map(x=>x.s)):null,tsc=tr?scoreOf(tr):null;
+  const ladder=RANKS.slice(1).map(x=>`${x[0]} ${x[1]}+`).join(' · ');
   let today='';if(tr){const[a,b,c]=parts(tr);today=`<p class="today">Today: Rank ${a}, Size ${b}, Lever ${c}</p>`}
-  $('rankBox').innerHTML=`<div class="rankline">Title: <b>${esc(rk[0])}</b>${nx?`. ${nx[1]-days} more ${nx[1]-days===1?'day':'days'} to ${esc(nx[0])}`:''}</div>${punch?`<div class="punch" aria-hidden="true">${punch}</div>`:''}${today}`;
+  $('rankBox').innerHTML=`<div class="rankline">${tsc!=null?`Today's title: <b>${esc(rankFor(tsc).r[0])}</b>`:best!=null?`Best title so far: <b>${esc(rankFor(best).r[0])}</b>`:'Your score sets your title.'}</div><div class="rankline">${ladder}</div>${today}`;
   $('st4').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
   const cnt=BANDS.map(()=>0);L.forEach(x=>cnt[bandOf(x.s)]++);const max=Math.max(1,...cnt),tb=tr?bandOf(scoreOf(tr)):-1;
   const D=$('dist');
