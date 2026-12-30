@@ -225,6 +225,17 @@ a{color:inherit}
   .keys button{min-height:38px}
   .display{min-height:40px;font-size:32px}
 }
+/* the shortest screens (small phones in an app's browser, under about 520px tall): drop the drag reminder line and tighten a little more */
+@media (max-height:520px){
+  #sub1:not(.b){display:none}
+  .itemhead{margin-top:2px}
+  .itemhead .pic{width:40px;height:40px;padding:4px}
+  .itemhead .nm{font-size:13px}
+  .itemhead .pr{font-size:20px}
+  .kick{margin-top:4px}
+  .edge{margin-bottom:1px}.edge.b{margin-top:1px}
+  .tile{min-height:42px;padding-top:3px;padding-bottom:3px}
+}
 /* results */
 .res{text-align:center;padding-top:20px}
 .praise{font:400 34px/1.1 var(--serif)}
